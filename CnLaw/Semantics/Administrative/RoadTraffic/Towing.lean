@@ -41,7 +41,7 @@ In item 2, "以下" includes 700 kg. Gross mass is distinct from payload capacit
   let one := match t.count with
     | some n => if n = 1 then Fact.yes else .no
     | none => .unknown
-  let equipped := one.both t.equipmentMeetsStandards
+  let equipped := (one.both t.equipmentMeetsStandards).both t.carryingPeople.negate
   match p with
   | .truck => equipped.both (atMost t.trailerPayloadCapacityG t.truckPayloadCapacityG)
   | .semiTractor | .tractor => equipped
@@ -49,6 +49,25 @@ In item 2, "以下" includes 700 kg. Gross mass is distinct from payload capacit
       (t.caravan.either (atMost t.grossMassG (some 700000))).both t.carryingPeople.negate
   | .unknown => .unknown
   | _ => .no
+
+theorem trailer_carrying_people_forbidden (p : Puller) (t : Trailer)
+    (hp : p ≠ .unknown) (hc : t.carryingPeople = .yes) :
+    trailerConditions p t = .no := by
+  cases p with
+  | truck =>
+      simp only [trailerConditions, hc]
+      generalize (match t.count with | some n => if n = 1 then Fact.yes else .no | none => .unknown) = c
+      cases c <;> cases t.equipmentMeetsStandards <;>
+        cases atMost t.trailerPayloadCapacityG t.truckPayloadCapacityG <;> decide
+  | semiTractor | tractor =>
+      simp only [trailerConditions, hc]
+      generalize (match t.count with | some n => if n = 1 then Fact.yes else .no | none => .unknown) = c
+      cases c <;> cases t.equipmentMeetsStandards <;> decide
+  | smallPassengerCar =>
+      simp only [trailerConditions, hc]
+      cases t.caravan <;> cases atMost t.grossMassG (some 700000) <;> decide
+  | unknown => exact False.elim (hp rfl)
+  | largeOrMediumPassengerCar | lowSpeedTruck | threeWheeler | other => rfl
 
 @[legal_auxiliary "牵引挂车基准示例常量"] private def sample : Trailer :=
   ⟨some 1, .yes, .no, some 700000, .no, some 300000, some 300000⟩
@@ -68,9 +87,13 @@ theorem tractor_entry_independent (t : Trailer) :
 example : trailerConditions .truck sample = .yes ∧
     trailerConditions .truck { sample with trailerPayloadCapacityG := some 299999 } = .yes ∧
     trailerConditions .truck { sample with trailerPayloadCapacityG := some 300001 } = .no ∧
+    trailerConditions .truck { sample with carryingPeople := .yes } = .no ∧
+    trailerConditions .truck { sample with carryingPeople := .unknown } = .unknown ∧
     trailerConditions .semiTractor { sample with count := some 2 } = .no ∧
+    trailerConditions .semiTractor { sample with carryingPeople := .yes } = .no ∧
     trailerConditions .tractor { sample with count := some 0 } = .no ∧
     trailerConditions .tractor { sample with equipmentMeetsStandards := .no } = .no ∧
+    trailerConditions .tractor { sample with carryingPeople := .yes } = .no ∧
     trailerConditions .tractor sample = .yes ∧ entryForbidden .expressway .tractor = .yes ∧
     trailerConditions .lowSpeedTruck sample = .no ∧
     trailerConditions .largeOrMediumPassengerCar sample = .no ∧
@@ -261,7 +284,7 @@ open Generated
 @[legal_model] def reg56ModelBinding : LegalModel (Puller → Trailer → Fact) :=
   ⟨{ source := sourceReg56
      methods := [.literal]
-     conclusion := "实施条例第56条规定各类机动车牵引挂车台数、国标装置、小型客车700千克以下/旅居挂车且禁载人及货车载质量上限。"
+     conclusion := "实施条例第56条规定各类机动车牵引挂车台数、国标装置、小型客车700千克以下/旅居挂车、货车载质量上限及各类挂车一律不得载人。"
      scopeNote := "700千克以下含本数700000克；拖拉机牵引合标不免除高速公路禁入。"
      externalFacts := ["牵引车型、挂车数量与国标、旅居属性、总质量与载质量及是否载人。"] },
    trailerConditions⟩

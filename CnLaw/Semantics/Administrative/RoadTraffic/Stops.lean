@@ -33,6 +33,39 @@ theorem rail_fallback_iff (s m : Fact) :
 @[legal_model] def floodedPassage (stoppedToInspect safetyConfirmedThen proceededSlowly : Fact) : Fact :=
   stoppedToInspect.both (safetyConfirmedThen.both proceededSlowly)
 
+theorem flooded_passage_yes_iff (inspect safe slow : Fact) :
+    floodedPassage inspect safe slow = .yes ↔
+      inspect = .yes ∧ safe = .yes ∧ slow = .yes := by
+  cases inspect <;> cases safe <;> cases slow <;> decide
+
+theorem flooded_passage_no_iff (inspect safe slow : Fact) :
+    floodedPassage inspect safe slow = .no ↔
+      inspect = .no ∨ safe = .no ∨ slow = .no := by
+  cases inspect <;> cases safe <;> cases slow <;> decide
+
+theorem flooded_passage_unknown_iff (inspect safe slow : Fact) :
+    floodedPassage inspect safe slow = .unknown ↔
+      inspect ≠ .no ∧ safe ≠ .no ∧ slow ≠ .no ∧
+        (inspect = .unknown ∨ safe = .unknown ∨ slow = .unknown) := by
+  cases inspect <;> cases safe <;> cases slow <;> decide
+
+theorem ferry_compliance_yes_iff (obey assigned queued boarding lowSpeed : Fact) :
+    ferryCompliance obey assigned queued boarding lowSpeed = .yes ↔
+      obey = .yes ∧ assigned = .yes ∧ queued = .yes ∧ (boarding = .no ∨ lowSpeed = .yes) := by
+  cases obey <;> cases assigned <;> cases queued <;> cases boarding <;> cases lowSpeed <;> decide
+
+theorem ferry_compliance_no_iff (obey assigned queued boarding lowSpeed : Fact) :
+    ferryCompliance obey assigned queued boarding lowSpeed = .no ↔
+      obey = .no ∨ assigned = .no ∨ queued = .no ∨ (boarding = .yes ∧ lowSpeed = .no) := by
+  cases obey <;> cases assigned <;> cases queued <;> cases boarding <;> cases lowSpeed <;> decide
+
+theorem ferry_compliance_unknown_iff (obey assigned queued boarding lowSpeed : Fact) :
+    ferryCompliance obey assigned queued boarding lowSpeed = .unknown ↔
+      obey ≠ .no ∧ assigned ≠ .no ∧ queued ≠ .no ∧ ¬(boarding = .yes ∧ lowSpeed = .no) ∧
+        (obey = .unknown ∨ assigned = .unknown ∨ queued = .unknown ∨
+          (boarding ≠ .no ∧ lowSpeed ≠ .yes)) := by
+  cases obey <;> cases assigned <;> cases queued <;> cases boarding <;> cases lowSpeed <;> decide
+
 example : railCompliance .yes .no (railPassage .singleRed) .yes .yes .yes = .no ∧
     railCompliance .yes .no (railPassage .redExtinguished) .no .no .unknown = .yes ∧
     railCompliance .no .yes .yes .no .no .no = .yes ∧
@@ -41,7 +74,9 @@ example : railCompliance .yes .no (railPassage .singleRed) .yes .yes .yes = .no 
     railCompliance .unknown .no .yes .no .no .unknown = .unknown ∧
     oversizeRailBreach .yes .yes .no = .yes ∧ oversizeRailBreach .yes .yes .yes = .no ∧
     ferryCompliance .yes .yes .yes .yes .no = .no ∧ ferryCompliance .yes .yes .yes .no .no = .yes ∧
-    floodedPassage .no .yes .yes = .no ∧ floodedPassage .yes .yes .yes = .yes := by decide
+    ferryCompliance .yes .yes .no .no .no = .no ∧
+    floodedPassage .no .yes .yes = .no ∧ floodedPassage .yes .yes .yes = .yes ∧
+    floodedPassage .yes .yes .no = .no ∧ floodedPassage .yes .unknown .yes = .unknown := by decide
 
 /-- Permission to mark does not prove a bay exists. -/
 @[legal_model] def sidewalkBan (sidewalk markedAsBay : Fact) (agency : Agency) (site : ParkingSite) : Fact :=
