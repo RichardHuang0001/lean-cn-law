@@ -1,5 +1,6 @@
 import CnLaw.Semantics.Administrative.RoadTraffic.Borrowing
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Generated.CorpusDigests
 import CnLaw.Kernel.TextPosition
 
@@ -214,6 +215,13 @@ example : overtakingProhibited { clear with location := .railwayCrossing } = .ye
      scopeNote := "第43条不设定统一跟车距离数值，安全距离阈值作为场景事实输入；否定超车禁止仅排除本条四项事由。"
      externalFacts := ["同车道跟车事实、紧急制动距离充足性、前车动作与特种车辆执行任务状态、会车可能及路段条件。"] },
    (assessDistance, gapAdequacy, prohibitionTrigger, overtakingProhibited)⟩
+
+/-- Article 43(1)(2) concerns a possible meeting, even before the vehicles meet. -/
+@[legal_model] def oncomingScope : LegalModel (List Prohibition) :=
+  ⟨law43ModelBinding.reading, [.possibleOncomingMeeting]⟩
+
+@[legal_model] def oncomingMapping : LegalModel.EnumerationMapping oncomingScope :=
+  oncomingScope.mapSingle "（二）与对面来车有会车可能的"
 
 @[legal_model] def leadManoeuvreScope : LegalModel (List LeadManoeuvre) :=
   ⟨law43ModelBinding.reading, [.leftTurn, .uTurn, .overtaking]⟩

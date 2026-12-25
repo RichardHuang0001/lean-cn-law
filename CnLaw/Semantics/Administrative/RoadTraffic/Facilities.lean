@@ -1,5 +1,6 @@
 import CnLaw.Semantics.Administrative.RoadTraffic.Indications
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Generated.SkeletonProofs
 
 /-! Law Arts. 28–30, 33–34 and Regulations Arts. 33–34, 36–37.
@@ -437,6 +438,21 @@ open Generated
      scopeNote := "规划设置盲道与已设盲道符合国标分开核验。"
      externalFacts := ["门前场所类别、过街设施存在情况、是否城市主要道路人行道及盲道设置状态。"] },
    (frontageDuty, tactileDuties)⟩
+
+/-- The two outputs of tactileDuties, in order. The standard applies to an
+installed path independently of the duty to provide one under the plan. -/
+@[legal_model, legal_non_action] inductive TactileRequirement where
+  | provisionUnderPlan
+  | complianceWithNationalStandard
+  deriving DecidableEq, Repr
+
+@[legal_model] def tactileScope : LegalModel (List TactileRequirement) :=
+  ⟨law34ModelBinding.reading, [.provisionUnderPlan, .complianceWithNationalStandard]⟩
+
+@[legal_model] def tactileMapping : LegalModel.EnumerationMapping tactileScope :=
+  tactileScope.mapAtoms
+    [("城市主要道路的人行道，应当按照规划设置盲道", .provisionUnderPlan),
+     ("盲道的设置应当符合国家标准", .complianceWithNationalStandard)]
 
 @[legal_model] def frontageScope : LegalModel (List Frontage) :=
   ⟨law34ModelBinding.reading, [.school, .kindergarten, .hospital, .elderCareHome]⟩

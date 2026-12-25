@@ -1,5 +1,6 @@
 import CnLaw.Semantics.Administrative.RoadTraffic.ExpresswayAccess
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Generated.SkeletonProofs
 
 /-! Law Art. 68. The general breakdown duties referenced in Art. 52 are
@@ -163,6 +164,16 @@ example : RoadTrafficExpresswayAccess.conductForbidden .expressway (.stopInEmerg
      scopeNote := "车辆难以移动与无法正常行驶作为两个独立事实输入；150米以外按严格大于150000毫米判定。"
      externalFacts := ["道路类型、故障/事故事实、停车排除/难以移动/无法正常行驶事实、警示标志距离、转移地点与拖曳车型。"] },
    (dutyTrigger, warningPositionValid, compliantEvacuation, approvedTowingVehicle)⟩
+
+/-- Article 52 supplies these conditional breakdown duties. Article 68 sets
+the expressway warning distance and separately requires prompt reporting. -/
+@[legal_model] def inheritedBreakdownScope : LegalModel (List Duty) :=
+  ⟨law68ModelBinding.reading,
+   [.turnOnHazardLightsImmediately, .moveVehicleClearOfTraffic,
+    .keepHazardLightsOn, .placeWarningSign]⟩
+
+@[legal_model] def inheritedBreakdownMapping : LegalModel.EnumerationMapping inheritedBreakdownScope :=
+  inheritedBreakdownScope.mapSingle "机动车在高速公路上发生故障时，应当依照本法第五十二条的有关规定办理"
 
 @[legal_model] def evacuationDestinationScope : LegalModel (List EvacuationDestination) :=
   ⟨law68ModelBinding.reading, [.rightShoulder, .emergencyLane]⟩
