@@ -2,7 +2,7 @@
 
 [Road Traffic Safety Law, Chapter V](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html) (amendment effective 29 April 2021) · [Chinese text](../../../../corpus/road_traffic_safety_law.md#L309-L339) · [Lean models and proofs](../../../../CnLaw/Semantics/Administrative/RoadTraffic/AccidentHandling.lean)
 
-A scrape causes only minor property damage. The parties agree on the basic facts but dispute the cause. Article 70(3) requires them to clear the scene before negotiating. The permission in Article 70(2) requires agreement on both facts and cause. These checks leave other reporting and scene protection duties open.
+A scrape on a road causes only minor property damage. The basic facts are clear, but the parties dispute the cause. Article 70(3) requires them to clear the scene before negotiating. The permission in Article 70(2) requires agreement on both facts and cause. These checks leave other reporting and scene protection duties open.
 
 Each row specifies the conditions tested. For three-valued outputs the theorems characterize both established and negated results. All other cases remain undetermined. Actors and times are specific to each provision.
 
