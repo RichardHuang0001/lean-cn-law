@@ -250,27 +250,27 @@ open Generated
   quotation := "机动车遇有前方车辆停车排队等候或者缓慢行驶时，不得借道超车或者占用对面车道，不得穿插等候的车辆。在车道减少的路段、路口，或者在没有交通信号灯、交通标志、交通标线或者交通警察指挥的交叉路口遇到停车排队等候或者缓慢行驶时，机动车应当依次交替通行。"
 
 @[legal_source] def sourceReg47 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 47, "1"⟩
   quotation := "机动车超车时，应当提前开启左转向灯、变换使用远、近光灯或者鸣喇叭。在没有道路中心线或者同方向只有1条机动车道的道路上，前车遇后车发出超车信号时，在条件许可的情况下，应当降低速度、靠右让路。后车应当在确认有充足的安全距离后，从前车的左侧超越，在与被超车辆拉开必要的安全距离后，开启右转向灯，驶回原车道。"
 
 @[legal_source] def sourceReg48 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 48, "1"⟩
   quotation := "在没有中心隔离设施或者没有中心线的道路上，机动车遇相对方向来车时应当遵守下列规定：(一)减速靠右行驶，并与其他车辆、行人保持必要的安全距离；(二)在有障碍的路段，无障碍的一方先行；但有障碍的一方已驶入障碍路段而无障碍的一方未驶入时，有障碍的一方先行；(三)在狭窄的坡路，上坡的一方先行；但下坡的一方已行至中途而上坡的一方未上坡时，下坡的一方先行；(四)在狭窄的山路，不靠山体的一方先行；(五)夜间会车应当在距相对方向来车150米以外改用近光灯，在窄路、窄桥与非机动车会车时应当使用近光灯。"
 
 @[legal_source] def sourceReg49 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 49, "1-2"⟩
   quotation := "机动车在有禁止掉头或者禁止左转弯标志、标线的地点以及在铁路道口、人行横道、桥梁、急弯、陡坡、隧道或者容易发生危险的路段，不得掉头。机动车在没有禁止掉头或者没有禁止左转弯标志、标线的地点可以掉头，但不得妨碍正常行驶的其他车辆和行人的通行。"
 
 @[legal_source] def sourceReg50 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 50, "1"⟩
   quotation := "机动车倒车时，应当察明车后情况，确认安全后倒车。不得在铁路道口、交叉路口、单行路、桥梁、急弯、陡坡或者隧道中倒车。"
 
 @[legal_source] def sourceReg53 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 53, "1-3"⟩
   quotation := "机动车遇有前方交叉路口交通阻塞时，应当依次停在路口以外等候，不得进入路口。机动车在遇有前方机动车停车排队等候或者缓慢行驶时，应当依次排队，不得从前方车辆两侧穿插或者超越行驶，不得在人行横道、网状线区域内停车等候。机动车在车道减少的路口、路段，遇有前方机动车停车排队等候或者缓慢行驶的，应当每车道一辆依次交替驶入车道减少后的路口、路段。"
 

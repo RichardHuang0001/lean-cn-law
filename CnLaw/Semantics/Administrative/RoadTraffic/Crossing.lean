@@ -81,7 +81,7 @@ assessment leaves their legal interaction to a separate interpretation. -/
   assessCondition f.context (f.vehicle.covered.both (f.crossesMotorLane.both (ruleCondition f a)))
 
 @[legal_source] def sourceReg70p1 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 70, "1"⟩
   quotation := "驾驶自行车、电动自行车、三轮车在路段上横过机动车道，应当下车推行，有人行横道或者行人过街设施的，应当从人行横道或者行人过街设施通过；没有人行横道、没有行人过街设施或者不便使用行人过街设施的，在确认安全后直行通过。"
 

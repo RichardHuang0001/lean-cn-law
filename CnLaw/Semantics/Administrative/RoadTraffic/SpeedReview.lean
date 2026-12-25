@@ -221,22 +221,22 @@ theorem urban_controls :
     sectionNumeric .unknown 99999 40000 (some 50000) = .unknown := by decide
 
 @[legal_source] def sourceReg46 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 46, "1"⟩
   quotation := "机动车行驶中遇有下列情形之一的，最高行驶速度不得超过每小时30公里，其中拖拉机、电瓶车、轮式专用机械车不得超过每小时15公里：(一)进出非机动车道，通过铁路道口、急弯路、窄路、窄桥时；(二)掉头、转弯、下陡坡时；(三)遇雾、雨、雪、沙尘、冰雹，能见度在50米以内时；(四)在冰雪、泥泞的道路上行驶时；(五)牵引发生故障的机动车时。"
 
 @[legal_source] def sourceReg79 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 79, "1-2"⟩
   quotation := "机动车从匝道驶入高速公路，应当开启左转向灯，在不妨碍已在高速公路内的机动车正常行驶的情况下驶入车道。机动车驶离高速公路时，应当开启右转向灯，驶入减速车道，降低车速后驶离。"
 
 @[legal_source] def sourceReg81 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 81, "1-2"⟩
   quotation := "机动车在高速公路上行驶，遇有雾、雨、雪、沙尘、冰雹等低能见度气象条件时，应当遵守下列规定：(一)能见度小于200米时，开启雾灯、近光灯、示廓灯和前后位灯，车速不得超过每小时60公里，与同车道前车保持100米以上的距离；(二)能见度小于100米时，开启雾灯、近光灯、示廓灯、前后位灯和危险报警闪光灯，车速不得超过每小时40公里，与同车道前车保持50米以上的距离；(三)能见度小于50米时，开启雾灯、近光灯、示廓灯、前后位灯和危险报警闪光灯，车速不得超过每小时20公里，并从最近的出口尽快驶离高速公路。遇有前款规定情形时，高速公路管理部门应当通过显示屏等方式发布速度限制、保持车距等提示信息。"
 
 @[legal_source] def sourceReg85 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 85, "1-2"⟩
   quotation := "城市快速路的道路交通安全管理，参照本节的规定执行。高速公路、城市快速路的道路交通安全管理工作，省、自治区、直辖市人民政府公安机关交通管理部门可以指定设区的市人民政府公安机关交通管理部门或者相当于同级的公安机关交通管理部门承担。"
 

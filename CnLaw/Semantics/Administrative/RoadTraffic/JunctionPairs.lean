@@ -229,21 +229,21 @@ the other vehicle to pass first. Model only the two conflicting movements. -/
   (s.assessNonMotor (.inheritedBy69 .yieldToStraightVehicle) = .applies → motorPass < nonMotorPass)
 
 @[legal_source] def sourceLaw47 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 47, "1"⟩
-  quotation := "机动车行经人行横道时，应当减速行驶；遇行人正在通过人行横道，应当停车让行。机动车行经没有交通信号的道路时，遇行人横过道路，应当避让。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 47, "0"⟩
+  quotation := "机动车行经人行横道时，应当减速行驶；遇行人正在通过人行横道，应当停车让行。\n机动车行经没有交通信号的道路时，遇行人横过道路，应当避让。"
 
 @[legal_source] def sourceReg52Local : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 52, "1"⟩
   quotation := "没有交通标志、标线控制的，在进入路口前停车瞭望，让右方道路的来车先行；"
 
 @[legal_source] def sourceReg68Local : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 68, "1"⟩
   quotation := "转弯的非机动车让直行的车辆、行人优先通行；"
 
 @[legal_source] def sourceReg69Local : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 69, "1"⟩
   quotation := "非机动车通过没有交通信号灯控制也没有交通警察指挥的交叉路口，除应当遵守第六十八条第(一)项、第(二)项和第(三)项的规定外，还应当遵守下列规定："
 

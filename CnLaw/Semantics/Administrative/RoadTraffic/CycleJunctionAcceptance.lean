@@ -142,12 +142,12 @@ theorem approach_controls :
     unmarkedOrder .left .confirmedApplicable = .motorFirstUnderReply := by decide
 
 @[legal_source] def sourceReg68 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 68, "1"⟩
   quotation := "非机动车通过有交通信号灯控制的交叉路口，应当按照下列规定通行：(一)转弯的非机动车让直行的车辆、行人优先通行；(二)遇有前方路口交通阻塞时，不得进入路口；(三)向左转弯时，靠路口中心点的右侧转弯；(四)遇有停止信号时，应当依次停在路口停止线以外。没有停止线的，停在路口以外；(五)向右转弯遇有同方向前车正在等候放行信号时，在本车道内能够转弯的，可以通行；不能转弯的，依次等候。"
 
 @[legal_source] def sourceReg69 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 69, "1"⟩
   quotation := "非机动车通过没有交通信号灯控制也没有交通警察指挥的交叉路口，除应当遵守第六十八条第(一)项、第(二)项和第(三)项的规定外，还应当遵守下列规定：(一)有交通标志、标线控制的，让优先通行的一方先行；(二)没有交通标志、标线控制的，在路口外慢行或者停车瞭望，让右方道路的来车先行；(三)相对方向行驶的右转弯的非机动车让左转弯的车辆先行。"
 

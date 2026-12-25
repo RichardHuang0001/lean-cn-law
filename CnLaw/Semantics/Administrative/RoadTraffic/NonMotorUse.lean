@@ -290,17 +290,17 @@ open Generated
   quotation := "驾驭畜力车，应当使用驯服的牲畜；驾驭畜力车横过道路时，驾驭人应当下车牵引牲畜；驾驭人离开车辆时，应当拴系牲畜。"
 
 @[legal_source] def sourceReg71 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 71, "1-2"⟩
   quotation := "非机动车载物，应当遵守下列规定：(一)自行车、电动自行车、残疾人机动轮椅车载物，高度从地面起不得超过1.5米，宽度左右各不得超出车把0.15米，长度前端不得超出车轮，后端不得超出车身0.3米；(二)三轮车、人力车载物，高度从地面起不得超过2米，宽度左右各不得超出车身0.2米，长度不得超出车身1米；(三)畜力车载物，高度从地面起不得超过2.5米，宽度左右各不得超出车身0.2米，长度前端不得超出车辕，后端不得超出车身1米。自行车载人的规定，由省、自治区、直辖市人民政府根据当地实际情况制定。"
 
 @[legal_source] def sourceReg72 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 72, "1"⟩
   quotation := "在道路上驾驶自行车、三轮车、电动自行车、残疾人机动轮椅车应当遵守下列规定：(一)驾驶自行车、三轮车必须年满12周岁；(二)驾驶电动自行车和残疾人机动轮椅车必须年满16周岁；(三)不得醉酒驾驶；(四)转弯前应当减速慢行，伸手示意，不得突然猛拐，超越前车时不得妨碍被超越的车辆行驶；(五)不得牵引、攀扶车辆或者被其他车辆牵引，不得双手离把或者手中持物；(六)不得扶身并行、互相追逐或者曲折竞驶；(七)不得在道路上骑独轮自行车或者2人以上骑行的自行车；(八)非下肢残疾的人不得驾驶残疾人机动轮椅车；(九)自行车、三轮车不得加装动力装置；(十)不得在道路上学习驾驶非机动车。"
 
 @[legal_source] def sourceReg73 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 73, "1"⟩
   quotation := "在道路上驾驭畜力车应当年满16周岁，并遵守下列规定：(一)不得醉酒驾驭；(二)不得并行，驾驭人不得离开车辆；(三)行经繁华路段、交叉路口、铁路道口、人行横道、急弯路、宽度不足4米的窄路或者窄桥、陡坡、隧道或者容易发生危险的路段，不得超车。驾驭两轮畜力车应当下车牵引牲畜；(四)不得使用未经驯服的牲畜驾车，随车幼畜须拴系；(五)停放车辆应当拉紧车闸，拴系牲畜。"
 

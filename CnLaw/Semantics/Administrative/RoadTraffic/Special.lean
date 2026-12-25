@@ -241,12 +241,12 @@ open Generated
   quotation := "高速公路、大中城市中心城区内的道路，禁止拖拉机通行。其他禁止拖拉机通行的道路，由省、自治区、直辖市人民政府根据当地实际情况规定。在允许拖拉机通行的道路上，拖拉机可以从事货运，但是不得用于载人。"
 
 @[legal_source] def sourceReg66 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 66, "1"⟩
   quotation := "警车、消防车、救护车、工程救险车在执行紧急任务遇交通受阻时，可以断续使用警报器，并遵守下列规定：(一)不得在禁止使用警报器的区域或者路段使用警报器；(二)夜间在市区不得使用警报器；(三)列队行驶时，前车已经使用警报器的，后车不再使用警报器。"
 
 @[legal_source] def sourceReg67 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 67, "1"⟩
   quotation := "在单位院内、居民居住区内，机动车应当低速行驶，避让行人；有限速标志的，按照限速标志行驶。"
 

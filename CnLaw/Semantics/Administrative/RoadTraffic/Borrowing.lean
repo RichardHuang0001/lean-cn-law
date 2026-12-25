@@ -158,7 +158,7 @@ manoeuvre require additional evidence and have no inferred value here. -/
   quotation := "驾驶非机动车在道路上行驶应当遵守有关交通安全的规定。非机动车应当在非机动车道内行驶；在没有非机动车道的道路上，应当靠车行道的右侧行驶。"
 
 @[legal_source] def sourceReg70p2 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 70, "2"⟩
   quotation := "因非机动车道被占用无法在本车道内行驶的非机动车，可以在受阻的路段借用相邻的机动车道行驶，并在驶过被占用路段后迅速驶回非机动车道。机动车遇此情况应当减速让行。"
 
@@ -252,7 +252,6 @@ manoeuvre require additional evidence and have no inferred value here. -/
 private theorem both_yes (a b : Fact) : a.both b = .yes ↔ a = .yes ∧ b = .yes := by
   cases a <;> cases b <;> decide
 
-@[legal_auxiliary "assess 展开为触发条件的纯结构辅助引理"]
 private theorem assessed_applies (s : TrafficScenario) (a : Action) :
     assess s a = .applies ↔ s.context = .ordinarySegment ∧ trigger s a = .yes := by
   exact assessCondition_applies s.context (trigger s a)

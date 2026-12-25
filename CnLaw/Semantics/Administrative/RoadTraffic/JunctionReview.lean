@@ -214,7 +214,7 @@ theorem passenger_gates (c : Context) :
 
 /-- Expected item numbers are independent of each dynamic path selector.
 Both the directly applied and inherited forms must select the same item. -/
-@[legal_auxiliary "验证机动车第51/52条动态项号路径一致性"] theorem motor_dynamic_paths (d : RoadTrafficJunction.Item51Duty) :
+theorem motor_dynamic_paths (d : RoadTrafficJunction.Item51Duty) :
     let expected := match d with
       | .yieldToMotorVehicleInRoundabout => [1, 2]
       | .turnLeftOfJunctionCentre | .useTurnSignalWhenTurningLeft
@@ -223,7 +223,7 @@ Both the directly applied and inherited forms must select the same item. -/
     (RoadTrafficJunction.Rule.inheritedBy52 d).citation.map (·.path) = some expected := by
   cases d <;> decide +kernel
 
-@[legal_auxiliary "验证非机动车第68/69条动态项号路径一致性"] theorem cycle_dynamic_paths (d : RoadTrafficNonMotorJunction.SharedDuty) :
+theorem cycle_dynamic_paths (d : RoadTrafficNonMotorJunction.SharedDuty) :
     let expected := match d with
       | .yieldToStraightVehicle | .yieldToPedestrian => [1, 1]
       | .doNotEnterCongestedJunction => [1, 2]
@@ -289,27 +289,27 @@ theorem lane_controls (d : Fact) (l : LaneDisplay) :
   cases l <;> cases d <;> decide
 
 @[legal_source] def sourceReg38 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 38, "1-3"⟩
   quotation := "机动车信号灯和非机动车信号灯表示：(一)绿灯亮时，准许车辆通行，但转弯的车辆不得妨碍被放行的直行车辆、行人通行；(二)黄灯亮时，已越过停止线的车辆可以继续通行；(三)红灯亮时，禁止车辆通行。在未设置非机动车信号灯和人行横道信号灯的路口，非机动车和行人应当按照机动车信号灯的表示通行。红灯亮时，右转弯的车辆在不妨碍被放行的车辆、行人通行的情况下，可以通行。"
 
 @[legal_source] def sourceReg39 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 39, "1"⟩
   quotation := "人行横道信号灯表示：(一)绿灯亮时，准许行人通过人行横道；(二)红灯亮时，禁止行人进入人行横道，但是已经进入人行横道的，可以继续通过或者在道路中心线处停留等候。"
 
 @[legal_source] def sourceReg40 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 40, "1"⟩
   quotation := "车道信号灯表示：(一)绿色箭头灯亮时，准许本车道车辆按指示方向通行；(二)红色叉形灯或者箭头灯亮时，禁止本车道车辆通行。"
 
 @[legal_source] def sourceReg72 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 72, "1"⟩
   quotation := "在道路上驾驶自行车、三轮车、电动自行车、残疾人机动轮椅车应当遵守下列规定：(一)驾驶自行车、三轮车必须年满12周岁；(二)驾驶电动自行车和残疾人机动轮椅车必须年满16周岁；(三)不得醉酒驾驶；(四)转弯前应当减速慢行，伸手示意，不得突然猛拐，超越前车时不得妨碍被超越的车辆行驶；(五)不得牵引、攀扶车辆或者被其他车辆牵引，不得双手离把或者手中持物；(六)不得扶身并行、互相追逐或者曲折竞驶；(七)不得在道路上骑独轮自行车或者2人以上骑行的自行车；(八)非下肢残疾的人不得驾驶残疾人机动轮椅车；(九)自行车、三轮车不得加装动力装置；(十)不得在道路上学习驾驶非机动车。"
 
 @[legal_source] def sourceReg74 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 74, "1"⟩
   quotation := "行人不得有下列行为：(一)在道路上使用滑板、旱冰鞋等滑行工具；(二)在车行道内坐卧、停留、嬉闹；(三)追车、抛物击车等妨碍道路交通安全的行为。"
 

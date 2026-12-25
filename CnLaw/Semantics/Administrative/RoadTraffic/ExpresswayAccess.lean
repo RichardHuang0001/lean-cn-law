@@ -188,22 +188,22 @@ example : regulationsSectionScope .urbanExpressway = .yes ∧
   quotation := "任何单位、个人不得在高速公路上拦截检查行驶的车辆，公安机关的人民警察依法执行紧急公务除外。"
 
 @[legal_source] def sourceReg82 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 82, "1"⟩
   quotation := "机动车在高速公路上行驶，不得有下列行为：(一)倒车、逆行、穿越中央分隔带掉头或者在车道内停车；(二)在匝道、加速车道或者减速车道上超车；(三)骑、轧车行道分界线或者在路肩上行驶；(四)非紧急情况时在应急车道行驶或者停车；(五)试车或者学习驾驶机动车。"
 
 @[legal_source] def sourceReg83 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 83, "1"⟩
   quotation := "在高速公路上行驶的载货汽车车厢不得载人。两轮摩托车在高速公路行驶时不得载人。"
 
 @[legal_source] def sourceReg84 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 84, "1"⟩
   quotation := "机动车通过施工作业路段时，应当注意警示标志，减速行驶。"
 
 @[legal_source] def sourceReg85 : LawSource.SourceText where
-  provision := ⟨.pending "road_traffic_safety_law_impl" "中华人民共和国道路交通安全法实施条例",
+  provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 85, "1-2"⟩
   quotation := "城市快速路的道路交通安全管理，参照本节的规定执行。高速公路、城市快速路的道路交通安全管理工作，省、自治区、直辖市人民政府公安机关交通管理部门可以指定设区的市人民政府公安机关交通管理部门或者相当于同级的公安机关交通管理部门承担。"
 
