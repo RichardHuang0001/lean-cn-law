@@ -20,3 +20,5 @@ Each row specifies the conditions tested. For three-valued outputs the theorems 
 | 77 | The traffic authority handles a reported accident by reference to relevant provisions when a vehicle was travelling off road. Distinguish no report from unknown receipt. This procedure alone does not establish liability. | `off_road_reference` |
 
 Loss and available cover in Article 76 are in fen. With one fen remaining and weights of one each, both numerators are one and the common denominator is two. Each share is exactly half a fen. The proofs check each share and the total, leaving settlement rounding open. This example excludes pedestrian and non-motor vehicle liability and transfers across coverage categories.
+
+The paragraph and item index in `AccidentIssue` also distinguishes appraisal and signature, direct suit, recourse, and the liability branches for pedestrians and non-motor vehicle drivers. These entries identify questions for review. Only the conditions in the table have the proofs listed here. Matching the text does not certify every extracted rule.

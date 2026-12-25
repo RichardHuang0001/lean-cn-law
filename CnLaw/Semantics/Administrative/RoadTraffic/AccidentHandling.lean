@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
+import CnLaw.Kernel.LegalModel.Builders
 
 /-!
 # 道路交通安全法第五章（2021-04-29 修正施行）
@@ -304,5 +305,220 @@ theorem off_road_reference (a b c : FactStatus) :
     (offRoadReference.expected a b c = .negated ↔
       a = .negated ∨ b = .negated ∨ c = .negated) := by
   cases a <;> cases b <;> cases c <;> decide
+
+-- 条号属于可核对的数据。仅调整条号而保留计算逻辑时也应使回归失败。
+example : driverRescueReport.reading.source.provision.article = .ordinary 70 := rfl
+
+/-! ### 逐款核对问题
+枚举值表示应当审查的法律问题。每个问题保留相应条件，列入清单不表示该条件已经满足。
+分号或句号后的分支仍受原款共同前提约束。数值计算与事实待核由专题函数分别处理。 -/
+
+@[legal_model, legal_non_action] inductive AccidentIssue where
+  | stopAndProtect | injuryRescueAndPromptReport | markRescueDisplacement | assistanceByPassengersAndPassingDriversAndPedestrians
+  | uncontestedExitAndSettlement | promptReportIfStaying
+  | minorDamageClearFactsExitBeforeTalks
+  | witnessOrInformedReport | verifiedReportReward
+  | dispatchImmediately | rescueFirst | restoreTrafficPromptly
+  | sceneInspectionAndEvidence | retentionForEvidenceOnly | custodyAfterRetention
+  | professionalExaminationReferral | appraiserSignature
+  | timelyFindingFromEvidence | recordFactsCauseResponsibility | serveParties
+  | requestPoliceMediation | directCivilAction
+  | suitAfterNoAgreementOrDefault
+  | timelyTreatment | noPaymentDelay | insuredRescueUpToLimit | fundAdvanceOnAnyGround | fundManagerRecourse
+  | compulsoryInsuranceFirst | distributeOnlyShortfall
+  | atFaultMotoristLiable | bothAtFaultProRata
+  | motorLiableAbsentVulnerableFault | reductionOnProvenFault | faultlessMotorTenPercentCap
+  | deliberateCollisionExemption
+  | offRoadReportReferenceProcedure
+  deriving DecidableEq, Repr
+
+@[legal_model] def art70_1 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 70) "1"
+    "在道路上发生交通事故，车辆驾驶人应当立即停车，保护现场；造成人身伤亡的，车辆驾驶人应当立即抢救受伤人员，并迅速报告执勤的交通警察或者公安机关交通管理部门。因抢救受伤人员变动现场的，应当标明位置。乘车人、过往车辆驾驶人、过往行人应当予以协助。").literalModel
+    "道路事故中停车保护现场与伤亡时抢救报告分开。救人移位须标明位置，乘车人及过往驾驶人、行人须协助。"
+    "第70条 1，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.stopAndProtect, .injuryRescueAndPromptReport, .markRescueDisplacement, .assistanceByPassengersAndPassingDriversAndPedestrians]
+
+@[legal_model] def art70_1Terms : LegalModel.EnumerationMapping art70_1 :=
+  art70_1.mapEntries
+    [("在道路上发生交通事故，车辆驾驶人应当立即停车，保护现场；", [.stopAndProtect]),
+     ("造成人身伤亡的，车辆驾驶人应当立即抢救受伤人员，并迅速报告执勤的交通警察或者公安机关交通管理部门。", [.injuryRescueAndPromptReport]),
+     ("因抢救受伤人员变动现场的，应当标明位置。", [.markRescueDisplacement]),
+     ("乘车人、过往车辆驾驶人、过往行人应当予以协助。", [.assistanceByPassengersAndPassingDriversAndPedestrians])]
+
+@[legal_model] def art70_2 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 70) "2"
+    "在道路上发生交通事故，未造成人身伤亡，当事人对事实及成因无争议的，可以即行撤离现场，恢复交通，自行协商处理损害赔偿事宜；不即行撤离现场的，应当迅速报告执勤的交通警察或者公安机关交通管理部门。").literalModel
+    "无伤亡且事实和成因无争议时可以即撤、恢复交通、自行协商，未即撤时须迅速报告。"
+    "第70条 2，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.uncontestedExitAndSettlement, .promptReportIfStaying]
+
+@[legal_model] def art70_2Terms : LegalModel.EnumerationMapping art70_2 :=
+  art70_2.mapEntries
+    [("在道路上发生交通事故，未造成人身伤亡，当事人对事实及成因无争议的，可以即行撤离现场，恢复交通，自行协商处理损害赔偿事宜；", [.uncontestedExitAndSettlement]),
+     ("不即行撤离现场的，应当迅速报告执勤的交通警察或者公安机关交通管理部门。", [.promptReportIfStaying])]
+
+@[legal_model] def art70_3 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 70) "3"
+    "在道路上发生交通事故，仅造成轻微财产损失，并且基本事实清楚的，当事人应当先撤离现场再进行协商处理。").literalModel
+    "仅有轻微财损且基本事实清楚时先撤离再协商。"
+    "第70条 3，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.minorDamageClearFactsExitBeforeTalks]
+
+@[legal_model] def art70_3Terms : LegalModel.EnumerationMapping art70_3 :=
+  art70_3.mapSingle
+    "在道路上发生交通事故，仅造成轻微财产损失，并且基本事实清楚的，当事人应当先撤离现场再进行协商处理。"
+
+@[legal_model] def art71_1 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 71) "1"
+    "车辆发生交通事故后逃逸的，事故现场目击人员和其他知情人员应当向公安机关交通管理部门或者交通警察举报。举报属实的，公安机关交通管理部门应当给予奖励。").literalModel
+    "目击者及其他知情人须举报逃逸，交管部门在举报属实时须奖励。"
+    "第71条 1，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.witnessOrInformedReport, .verifiedReportReward]
+
+@[legal_model] def art71_1Terms : LegalModel.EnumerationMapping art71_1 :=
+  art71_1.mapEntries
+    [("车辆发生交通事故后逃逸的，事故现场目击人员和其他知情人员应当向公安机关交通管理部门或者交通警察举报。", [.witnessOrInformedReport]),
+     ("举报属实的，公安机关交通管理部门应当给予奖励。", [.verifiedReportReward])]
+
+@[legal_model] def art72_1 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 72) "1"
+    "公安机关交通管理部门接到交通事故报警后，应当立即派交通警察赶赴现场，先组织抢救受伤人员，并采取措施，尽快恢复交通。").literalModel
+    "交管部门接报后须立即派警，先组织救人并采取措施尽快恢复交通。"
+    "第72条 1，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.dispatchImmediately, .rescueFirst, .restoreTrafficPromptly]
+
+@[legal_model] def art72_1Terms : LegalModel.EnumerationMapping art72_1 :=
+  art72_1.mapSingle
+    "公安机关交通管理部门接到交通事故报警后，应当立即派交通警察赶赴现场，先组织抢救受伤人员，并采取措施，尽快恢复交通。"
+
+@[legal_model] def art72_2 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 72) "2"
+    "交通警察应当对交通事故现场进行勘验、检查，收集证据；因收集证据的需要，可以扣留事故车辆，但是应当妥善保管，以备核查。").literalModel
+    "勘验检查、取证是交警职责。因取证需要可以扣车，扣后须妥善保管备查。"
+    "第72条 2，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.sceneInspectionAndEvidence, .retentionForEvidenceOnly, .custodyAfterRetention]
+
+@[legal_model] def art72_2Terms : LegalModel.EnumerationMapping art72_2 :=
+  art72_2.mapEntries
+    [("交通警察应当对交通事故现场进行勘验、检查，收集证据；", [.sceneInspectionAndEvidence]),
+     ("因收集证据的需要，可以扣留事故车辆，但是应当妥善保管，以备核查。", [.retentionForEvidenceOnly, .custodyAfterRetention])]
+
+@[legal_model] def art72_3 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 72) "3"
+    "对当事人的生理、精神状况等专业性较强的检验，公安机关交通管理部门应当委托专门机构进行鉴定。鉴定结论应当由鉴定人签名。").literalModel
+    "专业检验由交管部门委托专门机构鉴定，鉴定人须签名。"
+    "第72条 3，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.professionalExaminationReferral, .appraiserSignature]
+
+@[legal_model] def art72_3Terms : LegalModel.EnumerationMapping art72_3 :=
+  art72_3.mapEntries
+    [("对当事人的生理、精神状况等专业性较强的检验，公安机关交通管理部门应当委托专门机构进行鉴定。", [.professionalExaminationReferral]),
+     ("鉴定结论应当由鉴定人签名。", [.appraiserSignature])]
+
+@[legal_model] def art73_1 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 73) "1"
+    "公安机关交通管理部门应当根据交通事故现场勘验、检查、调查情况和有关的检验、鉴定结论，及时制作交通事故认定书，作为处理交通事故的证据。交通事故认定书应当载明交通事故的基本事实、成因和当事人的责任，并送达当事人。").literalModel
+    "交管部门须依现场调查及检验鉴定及时制作认定书作为证据，记载事实、成因与责任并送达。"
+    "第73条 1，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.timelyFindingFromEvidence, .recordFactsCauseResponsibility, .serveParties]
+
+@[legal_model] def art73_1Terms : LegalModel.EnumerationMapping art73_1 :=
+  art73_1.mapEntries
+    [("公安机关交通管理部门应当根据交通事故现场勘验、检查、调查情况和有关的检验、鉴定结论，及时制作交通事故认定书，作为处理交通事故的证据。", [.timelyFindingFromEvidence]),
+     ("交通事故认定书应当载明交通事故的基本事实、成因和当事人的责任，并送达当事人。", [.recordFactsCauseResponsibility, .serveParties])]
+
+@[legal_model] def art74_1 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 74) "1"
+    "对交通事故损害赔偿的争议，当事人可以请求公安机关交通管理部门调解，也可以直接向人民法院提起民事诉讼。").literalModel
+    "赔偿争议可申请交管调解，也可直接提起民事诉讼。"
+    "第74条 1，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.requestPoliceMediation, .directCivilAction]
+
+@[legal_model] def art74_1Terms : LegalModel.EnumerationMapping art74_1 :=
+  art74_1.mapSingle
+    "对交通事故损害赔偿的争议，当事人可以请求公安机关交通管理部门调解，也可以直接向人民法院提起民事诉讼。"
+
+@[legal_model] def art74_2 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 74) "2"
+    "经公安机关交通管理部门调解，当事人未达成协议或者调解书生效后不履行的，当事人可以向人民法院提起民事诉讼。").literalModel
+    "调解未达协议或生效调解书未获履行，均可起诉。"
+    "第74条 2，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.suitAfterNoAgreementOrDefault]
+
+@[legal_model] def art74_2Terms : LegalModel.EnumerationMapping art74_2 :=
+  art74_2.mapSingle
+    "经公安机关交通管理部门调解，当事人未达成协议或者调解书生效后不履行的，当事人可以向人民法院提起民事诉讼。"
+
+@[legal_model] def art75_1 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 75) "1"
+    "医疗机构对交通事故中的受伤人员应当及时抢救，不得因抢救费用未及时支付而拖延救治。肇事车辆参加机动车第三者责任强制保险的，由保险公司在责任限额范围内支付抢救费用；抢救费用超过责任限额的，未参加机动车第三者责任强制保险或者肇事后逃逸的，由道路交通事故社会救助基金先行垫付部分或者全部抢救费用，道路交通事故社会救助基金管理机构有权向交通事故责任人追偿。").literalModel
+    "医疗机构须及时抢救，不能因迟付费用拖延。保险限额内支付、超限或未保或逃逸时基金部分或全部垫付、管理机构追偿分别核对。"
+    "第75条 1，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.timelyTreatment, .noPaymentDelay, .insuredRescueUpToLimit, .fundAdvanceOnAnyGround, .fundManagerRecourse]
+
+@[legal_model] def art75_1Terms : LegalModel.EnumerationMapping art75_1 :=
+  art75_1.mapEntries
+    [("医疗机构对交通事故中的受伤人员应当及时抢救，不得因抢救费用未及时支付而拖延救治。", [.timelyTreatment, .noPaymentDelay]),
+     ("肇事车辆参加机动车第三者责任强制保险的，由保险公司在责任限额范围内支付抢救费用；", [.insuredRescueUpToLimit]),
+     ("抢救费用超过责任限额的，未参加机动车第三者责任强制保险或者肇事后逃逸的，由道路交通事故社会救助基金先行垫付部分或者全部抢救费用，道路交通事故社会救助基金管理机构有权向交通事故责任人追偿。", [.fundAdvanceOnAnyGround, .fundManagerRecourse])]
+
+@[legal_model] def art76_1 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 76) "1"
+    "机动车发生交通事故造成人身伤亡、财产损失的，由保险公司在机动车第三者责任强制保险责任限额范围内予以赔偿；不足的部分，按照下列规定承担赔偿责任：").literalModel
+    "机动车事故造成伤亡或财损，先适用交强险限额，余款分情形处理。"
+    "第76条 1，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.compulsoryInsuranceFirst, .distributeOnlyShortfall]
+
+@[legal_model] def art76_1Terms : LegalModel.EnumerationMapping art76_1 :=
+  art76_1.mapSingle
+    "机动车发生交通事故造成人身伤亡、财产损失的，由保险公司在机动车第三者责任强制保险责任限额范围内予以赔偿；不足的部分，按照下列规定承担赔偿责任："
+
+@[legal_model] def art76_1_1 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 76) "1.1"
+    "（一）机动车之间发生交通事故的，由有过错的一方承担赔偿责任；双方都有过错的，按照各自过错的比例分担责任。").literalModel
+    "两机动车间由过错方承担，双方均有过错按比例分担。"
+    "第76条 1.1，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.atFaultMotoristLiable, .bothAtFaultProRata]
+
+@[legal_model] def art76_1_1Terms : LegalModel.EnumerationMapping art76_1_1 :=
+  art76_1_1.mapEntries
+    [("（一）机动车之间发生交通事故的，由有过错的一方承担赔偿责任；", [.atFaultMotoristLiable]),
+     ("双方都有过错的，按照各自过错的比例分担责任。", [.bothAtFaultProRata])]
+
+@[legal_model] def art76_1_2 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 76) "1.2"
+    "（二）机动车与非机动车驾驶人、行人之间发生交通事故，非机动车驾驶人、行人没有过错的，由机动车一方承担赔偿责任；有证据证明非机动车驾驶人、行人有过错的，根据过错程度适当减轻机动车一方的赔偿责任；机动车一方没有过错的，承担不超过百分之十的赔偿责任。").literalModel
+    "涉及非机动车驾驶人或行人时，对方无过错、证据证明对方过错及机动车无过错分别对应担责、适当减责及百分之十上限，条件可能并存。"
+    "第76条 1.2，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.motorLiableAbsentVulnerableFault, .reductionOnProvenFault, .faultlessMotorTenPercentCap]
+
+@[legal_model] def art76_1_2Terms : LegalModel.EnumerationMapping art76_1_2 :=
+  art76_1_2.mapEntries
+    [("（二）机动车与非机动车驾驶人、行人之间发生交通事故，非机动车驾驶人、行人没有过错的，由机动车一方承担赔偿责任；", [.motorLiableAbsentVulnerableFault]),
+     ("有证据证明非机动车驾驶人、行人有过错的，根据过错程度适当减轻机动车一方的赔偿责任；", [.reductionOnProvenFault]),
+     ("机动车一方没有过错的，承担不超过百分之十的赔偿责任。", [.faultlessMotorTenPercentCap])]
+
+@[legal_model] def art76_2 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 76) "2"
+    "交通事故的损失是由非机动车驾驶人、行人故意碰撞机动车造成的，机动车一方不承担赔偿责任。").literalModel
+    "非机动车驾驶人或行人故意碰撞造成的损失，机动车一方免责。"
+    "第76条 2，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.deliberateCollisionExemption]
+
+@[legal_model] def art76_2Terms : LegalModel.EnumerationMapping art76_2 :=
+  art76_2.mapSingle
+    "交通事故的损失是由非机动车驾驶人、行人故意碰撞机动车造成的，机动车一方不承担赔偿责任。"
+
+@[legal_model] def art77_1 : LegalModel (List AccidentIssue) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 77) "1"
+    "车辆在道路以外通行时发生的事故，公安机关交通管理部门接到报案的，参照本法有关规定办理。").literalModel
+    "道路外通行事故由交管部门接报后参照办理。"
+    "第77条 1，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    [.offRoadReportReferenceProcedure]
+
+@[legal_model] def art77_1Terms : LegalModel.EnumerationMapping art77_1 :=
+  art77_1.mapSingle
+    "车辆在道路以外通行时发生的事故，公安机关交通管理部门接到报案的，参照本法有关规定办理。"
 
 end CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling
