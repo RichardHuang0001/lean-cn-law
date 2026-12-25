@@ -1,5 +1,7 @@
 ## 事故后何时先撤离，赔偿余款怎样分担
 
+模块 `CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling`，命名空间 `CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling`。
+
 [《道路交通安全法》第五章](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html)（2021 年 4 月 29 日修正施行） · [锁定原文](../../../corpus/road_traffic_safety_law.md#L309-L339) · [Lean 模型与证明](../../../CnLaw/Semantics/Administrative/RoadTraffic/AccidentHandling.lean)
 
 道路上发生剐蹭，仅造成轻微财产损失。基本事实清楚，但双方对事故成因有争议。第 70 条第 3 款先撤离再协商的条件已满足，第 2 款对无争议情形的许可条件尚不满足。两项判断分别回答不同问题，不能据此免除其他报警或现场保护义务。
