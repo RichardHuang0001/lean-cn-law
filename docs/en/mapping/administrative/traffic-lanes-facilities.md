@@ -4,7 +4,7 @@
 
 This topic formalizes Articles 25–37, 39–41, and 58–66 (25 articles) of the Road Traffic Safety Law of the PRC (2021 amendment, `cn_04_044`) together with Articles 29–37, 39–44, and 71–77 (22 articles) of the Implementing Regulations (2017 revision). It reuses the three-valued `Fact` model from `Borrowing` and existing shared road-traffic interfaces.
 
-The [paragraph and item index](../../../CnLaw/Semantics/Administrative/RoadTraffic/PassageScope.lean) spans 24 provisions across the five passage topics. It distinguishes conditions and exceptions such as the two pedestrian duties in Article 47. It adds no national proof registrations. A text match does not establish that every extracted record has been verified.
+The [paragraph and item index](../../../../CnLaw/Semantics/Administrative/RoadTraffic/PassageScope.lean) spans 24 provisions across the five passage topics. It distinguishes conditions and exceptions such as the three duties of motorists toward pedestrians in Article 47 (slowing down, stopping to yield, and giving way on unsignalled roads). It adds no national proof registrations. A text match does not establish that every extracted record has been verified.
 
 ## Module and Theorem Mapping
 
