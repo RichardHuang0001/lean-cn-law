@@ -22,3 +22,13 @@ This topic formalizes Articles 42–43 and 67–69 (5 articles) of the Road Traf
 - Under Reg 80, exactly 100 km/h (`100000 m/h`) is explicitly retained as `.exact100Unspecified` rather than silently assigned to either strict inequality branch.
 - `special_weather_difference` (exact 50 m visibility, 30–40 km/h) and `reading_difference` (tiered vs. cumulative low-visibility gap floors between 50 m and 100 m) characterize literal textual deltas only and do not adjudicate enforcement or judicial priority.
 - Reg 85(1) extends Regulations Section 5 to urban expressways by reference, whereas Law Arts. 67–69 remain scoped literally to expressways (`Road.expresswayScope`).
+
+## Registered proofs under the Road Traffic Safety Law
+
+| Article | Question | Namespace | Theorem |
+| --- | --- | --- | --- |
+| 42 | Night-time markings, safe speed and speed reduction | `CnLaw.Semantics.RoadTrafficSpeedReview` | `night_marking` |
+| 43 | Insufficient same-lane following distance | `CnLaw.Semantics.RoadTrafficFollowing` | `distance_insufficient_iff` |
+| 67 | Maximum design speed threshold for other motor vehicles | `CnLaw.Semantics.RoadTrafficExpresswayAccess` | `design_speed_prohibition_iff` |
+| 68 | When a rescue or clearance vehicle is required | `CnLaw.Semantics.RoadTrafficExpresswayIncident` | `towing_trigger_iff` |
+| 69 | Urgent police duties and expressway inspection stops | `CnLaw.Semantics.RoadTrafficHighwayAcceptance` | `inspection_exception` |

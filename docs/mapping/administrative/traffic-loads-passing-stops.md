@@ -23,3 +23,18 @@
 - 窄坡障碍双向先行冲突（`slope_overlap_iff`、`strict_order_impossible`）、高速单纯事故 150 m 延展（`distanceRule`）、城市快速路货车附载临时作业人员重叠（`urban_expressway_overlap`）及 4 小时短休累加对照（`short_break_difference`）均仅刻画字面触发或显式解释开关，不裁决执法或司法优先顺序。
 - 掉头规则同时保留实施条例第 49 条第 2 款孤立析取（`literalUTurnPermission`）与体系协调读法（`harmonizedUTurnPermission`），两者均保留不得妨碍正常行驶车辆和行人通行的义务。
 - 条例第 56 条把“挂车不得载人”写在第（二）项。主模型按广义读法约束所有可牵引车型，对照只约束小型载客汽车。货车牵引一辆设备合标、载质量与货车相等且载人的挂车时，广义读法不通过，窄义读法通过本条检查。例中换为小型载客汽车，二者均不通过，车型未知则均待核（`passenger_scope_split`）。单项通过不推出允许通行。表中法第 51 条属模块涉及范围，本次未单列覆盖登记。
+
+## 道路交通安全法登记定理
+
+| 法条 | 核验问题 | 命名空间 | 定理 |
+| --- | --- | --- | --- |
+| 45 | 每车道一辆依次通行蕴含交替通行 | `CnLaw.Semantics.RoadTrafficPassing` | `zipper_implies_alternation` |
+| 46 | 铁路道口无信号且无人管理的条件 | `CnLaw.Semantics.RoadTrafficStops` | `rail_fallback_iff` |
+| 48 | 公路法转引与安全影响的区分 | `CnLaw.Semantics.RoadTrafficLoads` | `highway_referral_independent` |
+| 49 | 满载客车免票儿童计数差异 | `CnLaw.Semantics.RoadTrafficLoads` | `full_coach_difference_iff` |
+| 50 | 城市快速路货车附载作业人员的规则重叠 | `CnLaw.Semantics.RoadTrafficLoads` | `urban_expressway_overlap` |
+| 52 | 高速故障警告标志的距离规则 | `CnLaw.Semantics.RoadTrafficWarnings` | `expressway_distance_priority` |
+| 53 | 紧急任务车辆的豁免条件 | `CnLaw.Semantics.RoadTrafficSpecial` | `emergency_exemption_iff` |
+| 54 | 作业车辆的分道例外与逆行限制 | `CnLaw.Semantics.RoadTrafficSpecial` | `lane_exception_preserves_direction` |
+| 55 | 拖拉机的高速公路禁入规则 | `CnLaw.Semantics.RoadTrafficSpecial` | `tractor_expressway_consistency` |
+| 56 | 设施附近停车例外与其他禁停条件 | `CnLaw.Semantics.RoadTrafficStops` | `facility_exception_preserves_landmark` |

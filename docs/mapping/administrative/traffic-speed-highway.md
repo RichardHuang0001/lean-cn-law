@@ -22,3 +22,13 @@
 - 实施条例第 80 条在恰好每小时 100 公里处保留为 `.exact100Unspecified`，不擅自归入“超过”或“低于”任一分支。
 - `special_weather_difference`（恰好 50 米能见度、30–40 km/h）与 `reading_difference`（低能见度 50–100 m 车距分档与累计读法差异）仅刻画条文字面边界，不裁决执法或司法优先顺序。
 - 实施条例第 85 条第 1 款将本节规则参照适用于城市快速路，道交法第 67–69 条的法律条款仍按字面限定于高速公路（`Road.expresswayScope`）。
+
+## 道路交通安全法登记定理
+
+| 法条 | 核验问题 | 命名空间 | 定理 |
+| --- | --- | --- | --- |
+| 42 | 夜间限速标线与安全车速、减速义务 | `CnLaw.Semantics.RoadTrafficSpeedReview` | `night_marking` |
+| 43 | 同车道跟车距离不足的条件 | `CnLaw.Semantics.RoadTrafficFollowing` | `distance_insufficient_iff` |
+| 67 | 其他机动车的设计最高时速门槛 | `CnLaw.Semantics.RoadTrafficExpresswayAccess` | `design_speed_prohibition_iff` |
+| 68 | 专用救援车或清障车的使用条件 | `CnLaw.Semantics.RoadTrafficExpresswayIncident` | `towing_trigger_iff` |
+| 69 | 高速公路拦截检查的紧急公务例外 | `CnLaw.Semantics.RoadTrafficHighwayAcceptance` | `inspection_exception` |

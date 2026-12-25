@@ -24,3 +24,27 @@
 - 道交法第 58 条 15 km/h 限速在字面上限定于“在非机动车道内行驶时”，借用相邻机动车道期间不触发该字面条件（`borrowing_scope_boundary`），不由此推定借道期间不受其他限速或安全规范约束。
 - 实施条例第 75 条下行人过街设施优先于人行横道，与道交法第 62 条“人行横道或者过街设施”并列措辞的精确差异已在 `choice_difference` 中刻画。
 - 道交法第 60 条独立要求驾驭畜力车横过道路时下车牵引，不限两轮。未横过道路时，模型将条例第 73 条第（三）项第二句限定于两轮畜力车行经同项列举路段，包括宽度不足 4 米的窄路或窄桥。若将该句理解为适用于所有路段，普通路段上沿路行驶的两轮畜力车也会触发该义务。
+
+## 道路交通安全法登记定理
+
+| 法条 | 核验问题 | 命名空间 | 定理 |
+| --- | --- | --- | --- |
+| 25 | 限制性信号变更的公告义务 | `CnLaw.Semantics.RoadTrafficIndications` | `restrictive_change_notice` |
+| 27 | 无人看守铁路道口的提前提示 | `CnLaw.Semantics.RoadTrafficIndications` | `unattended_requires_advance` |
+| 30 | 道路或设施受损时交管部门采取措施的条件 | `CnLaw.Semantics.RoadTrafficFacilities` | `police_response_iff` |
+| 32 | 道路施工还需交管部门同意的条件 | `CnLaw.Semantics.RoadTrafficWorks` | `additional_consent` |
+| 33 | 泊位施划主体的范围差异 | `CnLaw.Semantics.RoadTrafficFacilities` | `marking_scope_difference_iff` |
+| 35 | 靠右通行的主体与道路空间 | `CnLaw.Semantics.RoadTrafficLaneAcceptance` | `role_space` |
+| 37 | 专用车道的准入与禁止 | `CnLaw.Semantics.RoadTrafficLaneAcceptance` | `dedicated_iff` |
+| 39 | 公告与实施的时间顺序 | `CnLaw.Semantics.RoadTrafficLaneAcceptance` | `notice_order` |
+| 40 | 交通管制的触发条件 | `CnLaw.Semantics.RoadTrafficLaneAcceptance` | `control_iff` |
+| 41 | 其他通行规则的制定权限 | `CnLaw.Semantics.RoadTrafficLaneAcceptance` | `assignment_iff` |
+| 58 | 借道时非机动车道限速的范围 | `CnLaw.Semantics.RoadTrafficNonMotorUse` | `borrowing_scope_boundary` |
+| 59 | 未设停放地点时妨碍通行的判断 | `CnLaw.Semantics.RoadTrafficNonMotorUse` | `no_parking_place_iff` |
+| 60 | 畜力车离车与拴系义务的共同满足 | `CnLaw.Semantics.RoadTrafficNonMotorUse` | `joint_compliance_iff` |
+| 61 | 人行道有无与行走位置 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `sidewalk_cases` |
+| 62 | 横过道路的设施与灯号 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `crossing_cases` |
+| 63 | 行人禁止行为的适用场景 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `conduct_cases` |
+| 64 | 需要带领通行的情形 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `escort_cases` |
+| 65 | 铁路道口信号、管理人员与安全确认 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `rail_cases` |
+| 66 | 乘车行为及妨碍安全驾驶的对照 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `conduct_controls` |

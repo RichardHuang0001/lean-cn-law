@@ -5,3 +5,11 @@ Building on the lane-borrowing pilot, this batch completes the without-lane keep
 Each duty, permission, and prohibition is assessed independently, keeping unknown facts unresolved and surfacing explicit review states for on-site police directions and unstated priority interactions. The cross-reference module pins Regulations Article 52’s inheritance of Article 51(2)–(3) and Article 69’s inheritance of Article 68(1)–(3) against the locked corpus digest while excluding uncited items. The paired scene model supports both uniform and per-approach asymmetric controls, proves that simultaneous triggers of Article 52(2) and Article 69 → 68(1) exclude any literal strict passing order, and keeps the applicability of the [2008 State Council reply (Guofamizhenghan [2008] No. 393)](https://gaj.sh.gov.cn/shga/wzXxfbZfgkxx/detail?pa=7e6fb2fa2038e3832b066686f677d800574a4a073de20cc22104f4bb83dec2765d2890feca604032) to mixed motor/non-motor pairs as an explicit interpretive input without claiming a statutory defect. [Official law](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html) · [Official regulation](https://xzfg.moj.gov.cn/front/law/detail?LawID=75)
 
 The national statute registry adds Law Articles 38, 44, and 47 (Article 57 was registered in the borrowing pilot); Implementing Regulations articles are not listed separately in the national catalog. Reproduce with `python -m unittest discover -s scripts/tests -p test_traffic_crossing_junction.py` and `lake build CnLaw.Semantics.Administrative.RoadTraffic.JunctionPairs`.
+
+## Registered proofs under the Road Traffic Safety Law
+
+| Article | Question | Namespace | Theorem |
+| --- | --- | --- | --- |
+| 38 | Direction when an officer controls traffic | `CnLaw.Semantics.RoadTrafficJunction` | `officer_selects_direction` |
+| 44 | Stopping and checking at an uncontrolled junction | `CnLaw.Semantics.RoadTrafficJunction` | `article44_uncontrolled_also_requires_stop_look` |
+| 47 | Concurrent crosswalk and junction duties | `CnLaw.Semantics.RoadTrafficJunctionPairs` | `controlled_crosswalk_preserves_independent_duties` |

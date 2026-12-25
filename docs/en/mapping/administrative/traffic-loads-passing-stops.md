@@ -23,3 +23,18 @@ This topic formalizes Articles 45–46 and 48–56 (11 articles) of the Road Tra
 - Opposing narrow-slope priority claims (`slope_overlap_iff`, `strict_order_impossible`), expressway crash-only 150 m extension (`distanceRule`), urban-expressway truck-worker overlap (`urban_expressway_overlap`), and 4-hour short-break aggregation (`short_break_difference`) capture literal triggers or explicit interpretive switches without adjudicating priority.
 - Both the isolated disjunctive reading (`literalUTurnPermission`) and harmonized reading (`harmonizedUTurnPermission`) of Reg 49(2) are preserved alongside the non-interference duty.
 - Regulation 56 places the passenger ban in item 2. The main model extends it to all eligible towing classes. The comparison confines it to small passenger cars. For one compliant trailer carrying people at equal payload capacities, a truck fails only the broad test. Both tests reject a small passenger car in the example and leave an unknown class undetermined (`passenger_scope_split`). Passing this test alone gives no general permission. Law 51 appears in the module scope but has no separate coverage entry here.
+
+## Registered proofs under the Road Traffic Safety Law
+
+| Article | Question | Namespace | Theorem |
+| --- | --- | --- | --- |
+| 45 | One vehicle per lane implies alternating passage | `CnLaw.Semantics.RoadTrafficPassing` | `zipper_implies_alternation` |
+| 46 | Absence of signals and staff at a rail crossing | `CnLaw.Semantics.RoadTrafficStops` | `rail_fallback_iff` |
+| 48 | Highway law referral and traffic safety impact | `CnLaw.Semantics.RoadTrafficLoads` | `highway_referral_independent` |
+| 49 | Counting exempt children on a full coach | `CnLaw.Semantics.RoadTrafficLoads` | `full_coach_difference_iff` |
+| 50 | Overlapping rules for workers on trucks on urban expressways | `CnLaw.Semantics.RoadTrafficLoads` | `urban_expressway_overlap` |
+| 52 | Warning sign distance for expressway breakdowns | `CnLaw.Semantics.RoadTrafficWarnings` | `expressway_distance_priority` |
+| 53 | Conditions for emergency vehicle exemptions | `CnLaw.Semantics.RoadTrafficSpecial` | `emergency_exemption_iff` |
+| 54 | Lane exceptions and direction of travel for working vehicles | `CnLaw.Semantics.RoadTrafficSpecial` | `lane_exception_preserves_direction` |
+| 55 | Expressway exclusion of tractors | `CnLaw.Semantics.RoadTrafficSpecial` | `tractor_expressway_consistency` |
+| 56 | Facility exceptions and independent stopping bans | `CnLaw.Semantics.RoadTrafficStops` | `facility_exception_preserves_landmark` |

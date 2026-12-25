@@ -19,3 +19,10 @@ Building on the borrowing, crossing, junction, lane, and signal-facility semanti
 - Every concurrent-trigger theorem (`centre_wait_iff`, `red_lane_pair_iff`, `right_queue_iff`, `crossing_overlap`) reports only that two literal statutory triggers hold simultaneously; it does not adjudicate administrative or judicial priority.
 - Interpretive-variant switches (`LightingScope` for Reg 51(3), `opposing51` for Reg 51(7), and `lookout69` for Reg 69(2)) isolate the exact inputs where textual readings diverge without selecting a single binding reading.
 - The motor-light fallback under Reg 38(2) does not import the crosswalk-lamp continuation/centre-wait exception from Reg 39; that boundary is preserved explicitly.
+
+## Registered proofs under the Road Traffic Safety Law
+
+| Article | Question | Namespace | Theorem |
+| --- | --- | --- | --- |
+| 26 | Basic meanings of red, green and yellow lights | `CnLaw.Semantics.RoadTrafficSignalAcceptance` | `colour_meanings` |
+| 28 | Scope of unauthorized changes to traffic signals | `CnLaw.Semantics.RoadTrafficSignalAcceptance` | `intervention_iff` |

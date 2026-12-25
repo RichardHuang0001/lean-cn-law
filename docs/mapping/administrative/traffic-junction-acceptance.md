@@ -19,3 +19,10 @@
 - 所有并行触发结果（如 `centre_wait_iff`、`red_lane_pair_iff`、`right_queue_iff`、`crossing_overlap`）均仅说明两项条文字面触发同时成立，不裁决行政实务或司法中的最终优先顺序。
 - 实施条例第 51(3) 的 `LightingScope` 变体、第 51(7) 的 `opposing51` 独立性开关及第 69(2) 的 `lookout69` 句法对照仅用于定位解释分歧的精确输入，不选定唯一有拘束力的解释。
 - 实施条例第 38(2) 机动车信号灯兜底未导入第 39 条人行横道信号灯的“已进入继续通过或中心线等候”例外，该差异作为独立边界保留。
+
+## 道路交通安全法登记定理
+
+| 法条 | 核验问题 | 命名空间 | 定理 |
+| --- | --- | --- | --- |
+| 26 | 红绿黄灯的基本含义 | `CnLaw.Semantics.RoadTrafficSignalAcceptance` | `colour_meanings` |
+| 28 | 擅自干预交通信号的适用范围 | `CnLaw.Semantics.RoadTrafficSignalAcceptance` | `intervention_iff` |
