@@ -295,7 +295,10 @@ open Generated
 /-- Hold equipment, count and weights fixed. Under the narrower reading,
 item 1 has no passenger test, so use the neutral input for that test only. -/
 @[legal_model] def itemTwoOnly : LegalModel (Puller → Trailer → Fact) :=
-  ⟨{ source := sourceReg56
+  ⟨{ source := { provision := ⟨.registered "road_traffic_safety_law_impl",
+                       "2017-10-07", ArticleId.ordinary 56, "1.2"⟩
+                 quotation := "(二)小型载客汽车只允许牵引旅居挂车或者总质量700千克以下的挂车。挂车不得载人；" }
+     supporting := [⟨sourceReg56, .relatedProvision, "保留本条其余牵引条件，只改变第（二）项的适用范围。"⟩]
      methods := [.literal]
      conclusion := "对照读法仅在第（二）项的小型载客汽车分支检查挂车载人。"
      scopeNote := "仅检验句位对第56条的影响，不推出其他法源允许载人。"
