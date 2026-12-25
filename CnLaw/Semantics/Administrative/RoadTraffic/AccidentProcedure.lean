@@ -51,23 +51,61 @@ theorem clear_before_talks_iff (a b c : FactStatus) :
   cases a <;> cases b <;> cases c <;> decide
 
 @[legal_model] def moveWithoutLeaving :
-    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus →
+      FactStatus × FactStatus × FactStatus × FactStatus × FactStatus) :=
   ⟨{ source := { provision := ⟨.registered "road_traffic_safety_law_impl",
                    "2017-10-07", .ordinary 88, "1"⟩
                  quotation := "机动车发生交通事故，造成道路、供电、通讯等设施损毁的，驾驶人应当报警等候处理，不得驶离。机动车可以移动的，应当将机动车移至不妨碍交通的地点。公安机关交通管理部门应当将事故有关情况通知有关部门。" }
      methods := [.literal]
-     conclusion := "机动车损毁设施且可移动时，驾驶人应报警等候，将车移至不碍交通处且不得驶离。"
-     scopeNote := "只核对可移动分支。不可移动仍有报警等候义务，交管通知另查。"
-     externalFacts := ["机动车事故、设施损毁、可移动、报警等候、移至不碍交通处且未驶离。"] },
-   fun motorCrash facilityDamage movable waitingAfterReport movedClearWithoutLeaving =>
-     (((motorCrash.and facilityDamage).and movable).and waitingAfterReport).and movedClearWithoutLeaving⟩
+     conclusion := "机动车损毁设施触发报警等候与不得驶离义务；可移动时另触发移车避阻义务。五个分量依次核对基础义务、移车义务，以及未报警等候、驶离现场、未移车避阻三项未履行状态。"
+     scopeNote := "区分义务触发与未履行状态，并分别核对移车避阻与驶离现场；不可移动时仅保留报警等候与不得驶离义务，不触发移车避阻义务；交管部门通知有关部门另查。"
+     externalFacts := ["机动车事故、设施损毁、机动车可移动、已报警等候处理、已移至不妨碍交通地点、驶离现场。"] },
+   fun motorCrash facilityDamage movable waitingAfterReport movedClear leftScene =>
+     let baseDuty := motorCrash.and facilityDamage
+     let moveDuty := baseDuty.and movable
+     (baseDuty, moveDuty, baseDuty.and waitingAfterReport.not,
+       baseDuty.and leftScene, moveDuty.and movedClear.not)⟩
 
-theorem move_without_leaving_iff (a b c d e : FactStatus) :
-    (moveWithoutLeaving.expected a b c d e = .established ↔
-      a = .established ∧ b = .established ∧ c = .established ∧ d = .established ∧ e = .established) ∧
-    (moveWithoutLeaving.expected a b c d e = .negated ↔
-      a = .negated ∨ b = .negated ∨ c = .negated ∨ d = .negated ∨ e = .negated) := by
-  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+theorem move_without_leaving_iff (m f mv w mc l : FactStatus) :
+    let out := moveWithoutLeaving.expected m f mv w mc l
+    (out.1 = .established ↔ m = .established ∧ f = .established) ∧
+    (out.1 = .negated ↔ m = .negated ∨ f = .negated) ∧
+    (out.2.1 = .established ↔ m = .established ∧ f = .established ∧ mv = .established) ∧
+    (out.2.1 = .negated ↔ m = .negated ∨ f = .negated ∨ mv = .negated) ∧
+    (out.2.2.1 = .established ↔ m = .established ∧ f = .established ∧ w = .negated) ∧
+    (out.2.2.1 = .negated ↔ m = .negated ∨ f = .negated ∨ w = .established) ∧
+    (out.2.2.2.1 = .established ↔ m = .established ∧ f = .established ∧ l = .established) ∧
+    (out.2.2.2.1 = .negated ↔ m = .negated ∨ f = .negated ∨ l = .negated) ∧
+    (out.2.2.2.2 = .established ↔
+      m = .established ∧ f = .established ∧ mv = .established ∧ mc = .negated) ∧
+    (out.2.2.2.2 = .negated ↔
+      m = .negated ∨ f = .negated ∨ mv = .negated ∨ mc = .established) := by
+  dsimp [moveWithoutLeaving]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · cases m <;> cases f <;> decide
+  · cases m <;> cases f <;> decide
+  · cases m <;> cases f <;> cases mv <;> decide
+  · cases m <;> cases f <;> cases mv <;> decide
+  · cases m <;> cases f <;> cases w <;> decide
+  · cases m <;> cases f <;> cases w <;> decide
+  · cases m <;> cases f <;> cases l <;> decide
+  · cases m <;> cases f <;> cases l <;> decide
+  · cases m <;> cases f <;> cases mv <;> cases mc <;> decide
+  · cases m <;> cases f <;> cases mv <;> cases mc <;> decide
+
+theorem facility_damage_distinctions :
+    moveWithoutLeaving.expected .established .established .established .established .established .negated =
+      (.established, .established, .negated, .negated, .negated) ∧
+    moveWithoutLeaving.expected .established .established .established .negated .negated .established =
+      (.established, .established, .established, .established, .established) ∧
+    moveWithoutLeaving.expected .established .negated .established .negated .negated .established =
+      (.negated, .negated, .negated, .negated, .negated) ∧
+    moveWithoutLeaving.expected .established .established .established .established .established .established =
+      (.established, .established, .negated, .established, .negated) ∧
+    moveWithoutLeaving.expected .established .established .established .established .negated .negated =
+      (.established, .established, .negated, .negated, .established) ∧
+    moveWithoutLeaving.expected .established .established .negated .negated .negated .established =
+      (.established, .negated, .established, .established, .negated) := by decide
 
 @[legal_model] def orderClearance :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
@@ -129,8 +167,8 @@ theorem insurer_notice_iff (a b : FactStatus) :
                    "2017-10-07", .ordinary 90, "2"⟩
                  quotation := "抢救受伤人员需要道路交通事故救助基金垫付费用的，由公安机关交通管理部门通知道路交通事故社会救助基金管理机构。" }
      methods := [.literal]
-     conclusion := "抢救需要基金垫付费用时，交管部门通知基金管理机构。"
-     scopeNote := "需要垫付由外部核定。保险通知和基金通知可以并存。"
+     conclusion := "抢救需要基金垫付费用却未通知基金管理机构时，交管部门通知义务未履行。"
+     scopeNote := "仅核对通知义务未履行，需要垫付由外部核定。保险通知和基金通知可以并存。"
      externalFacts := ["抢救需基金垫付、已通知基金管理机构。"] },
    fun needsAdvance notified => needsAdvance.and notified.not⟩
 
@@ -206,7 +244,7 @@ theorem tampering_iff (d a b c : FactStatus) :
      methods := [.literal]
      conclusion := "经现场勘查的认定书通常按勘查日起十日，需检验鉴定时按结果确定日起五日判断逾期。"
      scopeNote := "只选相应起点。未知起点不作零日处理，日数按外部适用的计日规则提供。"
-     externalFacts := ["需检验鉴定、勘查起已过日数、结果确定起已过日数。"] },
+     externalFacts := ["需检验鉴定、勘查起已过日数（计至制作日，尚未制作时计至核查日）、结果确定起已过日数（计至制作日，尚未制作时计至核查日）。"] },
    fun expertNeeded surveyDays resultDays =>
      match expertNeeded, surveyDays, resultDays with
      | .established, _, some n => if 5 < n then .established else .negated
@@ -297,7 +335,7 @@ theorem mixed_starts :
      methods := [.literal]
      conclusion := "交管部门调解期限十日，超过十日才判逾期。"
      scopeNote := "以选定调解起点计日，不使用认定书收到日代替。"
-     externalFacts := ["调解起算后经过的日数。"] },
+     externalFacts := ["调解起算后经过的日数（计至调解结束日，尚未结束时计至核查日）。"] },
    fun days => match days with
      | some n => if 10 < n then .established else .negated
      | none => .undetermined⟩
@@ -373,22 +411,28 @@ theorem mediation_ends_iff (a b : FactStatus) :
   cases a <;> cases b <;> decide
 
 @[legal_model] def offRoadProcedure :
-    LegalModel (FactStatus → FactStatus → FactStatus) :=
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := { provision := ⟨.registered "road_traffic_safety_law_impl",
                    "2017-10-07", .ordinary 97, "1"⟩
                  quotation := "车辆在道路以外发生交通事故，公安机关交通管理部门接到报案的，参照道路交通安全法和本条例的规定处理。" }
+     supporting := [⟨{ provision := ⟨.registered "road_traffic_safety_law_impl",
+                         "2017-10-07", .ordinary 97, "2"⟩
+                       quotation := "车辆、行人与火车发生的交通事故以及在渡口发生的交通事故，依照国家有关规定处理。" },
+                     .relatedProvision, "同条第2款对火车及渡口交通事故的特别程序除外规定"⟩]
      methods := [.literal]
-     conclusion := "车辆在道路以外发生事故，交管部门接报后参照道路交通安全法和本条例处理。"
-     scopeNote := "只核对程序入口，不以道路内事故定义预先排除路外事实，不直接推定赔偿责任。"
-     externalFacts := ["车辆路外事故、交管部门接报。"] },
-   fun vehicleAccidentOffRoad reportReceived =>
-     vehicleAccidentOffRoad.and reportReceived⟩
+     conclusion := "车辆在道路以外发生非火车、非渡口事故且交管部门接报的，参照道路交通安全法和本条例处理；涉及火车或渡口事故时排除一般参照处理，转依国家有关规定处理。"
+     scopeNote := "只核对一般路外参照处理入口，并排除第97条第2款火车及渡口事故；不以道路内事故定义预先排除路外事实，不直接推定赔偿责任。"
+     externalFacts := ["车辆路外事故、交管部门接报、属与火车发生或渡口交通事故。"] },
+   fun vehicleAccidentOffRoad reportReceived trainOrFerry =>
+     (vehicleAccidentOffRoad.and reportReceived).and trainOrFerry.not⟩
 
-theorem off_road_procedure_iff (a b : FactStatus) :
-    (offRoadProcedure.expected a b = .established ↔
-      a = .established ∧ b = .established) ∧
-    (offRoadProcedure.expected a b = .negated ↔
-      a = .negated ∨ b = .negated) := by
-  cases a <;> cases b <;> decide
+theorem off_road_procedure_iff (a b ex : FactStatus) :
+    (offRoadProcedure.expected a b ex = .established ↔
+      a = .established ∧ b = .established ∧ ex = .negated) ∧
+    (offRoadProcedure.expected a b ex = .negated ↔
+      a = .negated ∨ b = .negated ∨ ex = .established) ∧
+    offRoadProcedure.expected .established .established .established = .negated ∧
+    offRoadProcedure.expected .established .established .undetermined = .undetermined := by
+  cases a <;> cases b <;> cases ex <;> decide
 
 end CnLaw.Semantics.Administrative.RoadTraffic.AccidentProcedure
