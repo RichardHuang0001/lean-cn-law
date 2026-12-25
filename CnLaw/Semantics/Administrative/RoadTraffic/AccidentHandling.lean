@@ -1,0 +1,308 @@
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.Organization
+
+/-!
+# 道路交通安全法第五章（2021-04-29 修正施行）
+每项检查针对同一事故和相应主体。三值表示成立、否定和待核。
+只核对所引条款的指定条件，不从单一条件未触发推出一般许可。
+https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html
+-/
+
+namespace CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling
+open CnLaw CnLaw.Organization
+
+@[legal_model] def driverRescueReport :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 70 "1"
+       "在道路上发生交通事故，车辆驾驶人应当立即停车，保护现场；造成人身伤亡的，车辆驾驶人应当立即抢救受伤人员，并迅速报告执勤的交通警察或者公安机关交通管理部门。因抢救受伤人员变动现场的，应当标明位置。乘车人、过往车辆驾驶人、过往行人应当予以协助。"
+     methods := [.literal]
+     conclusion := "在道路上发生事故造成人身伤亡时，车辆驾驶人须立即抢救受伤人员并迅速报告。"
+     scopeNote := "只判本项触发。先行停车保护现场不以伤亡为条件。"
+     externalFacts := ["道路上发生事故、主体是车辆驾驶人、事故造成人身伤亡。"] },
+   fun onRoad driver casualty =>
+     (onRoad.and driver).and casualty⟩
+
+theorem driver_rescue_report (a b c : FactStatus) :
+    (driverRescueReport.expected a b c = .established ↔
+      a = .established ∧ b = .established ∧ c = .established) ∧
+    (driverRescueReport.expected a b c = .negated ↔
+      a = .negated ∨ b = .negated ∨ c = .negated) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+@[legal_model] def immediateExit :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 70 "2"
+       "在道路上发生交通事故，未造成人身伤亡，当事人对事实及成因无争议的，可以即行撤离现场，恢复交通，自行协商处理损害赔偿事宜；不即行撤离现场的，应当迅速报告执勤的交通警察或者公安机关交通管理部门。"
+     methods := [.literal]
+     conclusion := "无伤亡且事实及成因无争议时，当事人可以即行撤离、恢复交通并自行协商。"
+     scopeNote := "只判断本款许可。未确认分歧不等于无争议。"
+     externalFacts := ["道路上发生事故、人身伤亡、对事实或成因有争议。"] },
+   fun onRoad casualty dispute =>
+     (onRoad.and casualty.not).and dispute.not⟩
+
+theorem immediate_exit_conditions (a b c : FactStatus) :
+    (immediateExit.expected a b c = .established ↔
+      a = .established ∧ b = .negated ∧ c = .negated) ∧
+    (immediateExit.expected a b c = .negated ↔
+      a = .negated ∨ b = .established ∨ c = .established) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+@[legal_model] def reportIfStaying :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 70 "2"
+       "在道路上发生交通事故，未造成人身伤亡，当事人对事实及成因无争议的，可以即行撤离现场，恢复交通，自行协商处理损害赔偿事宜；不即行撤离现场的，应当迅速报告执勤的交通警察或者公安机关交通管理部门。"
+     methods := [.literal]
+     conclusion := "在本款前述条件下未即行撤离的，应当迅速报告。"
+     scopeNote := "仅查第2款，其他报警义务另计。"
+     externalFacts := ["道路上发生事故、人身伤亡、对事实或成因有争议、已即行撤离。"] },
+   fun onRoad casualty dispute left =>
+     (immediateExit.expected onRoad casualty dispute).and left.not⟩
+
+theorem report_if_staying (a b c d : FactStatus) :
+    (reportIfStaying.expected a b c d = .established ↔
+      a = .established ∧ b = .negated ∧ c = .negated ∧ d = .negated) ∧
+    (reportIfStaying.expected a b c d = .negated ↔
+      a = .negated ∨ b = .established ∨ c = .established ∨ d = .established) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
+@[legal_model] def clearFirst :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 70 "3"
+       "在道路上发生交通事故，仅造成轻微财产损失，并且基本事实清楚的，当事人应当先撤离现场再进行协商处理。"
+     methods := [.literal]
+     conclusion := "仅轻微财产损失且基本事实清楚时，先撤离再协商。"
+     scopeNote := "财损程度和基本事实清楚程度分别核实，不以成因无争议替代。"
+     externalFacts := ["道路上发生事故、人身伤亡、财产损失轻微且无其他损害、基本事实清楚。"] },
+   fun onRoad casualty minorOnly clear =>
+     ((onRoad.and casualty.not).and minorOnly).and clear⟩
+
+theorem clear_first_conditions (a b c d : FactStatus) :
+    (clearFirst.expected a b c d = .established ↔
+      a = .established ∧ b = .negated ∧ c = .established ∧ d = .established) ∧
+    (clearFirst.expected a b c d = .negated ↔
+      a = .negated ∨ b = .established ∨ c = .negated ∨ d = .negated) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
+/-- 同一轻微财损事故。仅改变成因争议，先撤后议的条件不随之消失。 -/
+theorem disputed_cause_control :
+    immediateExit.expected .established .negated .negated = .established ∧
+    immediateExit.expected .established .negated .established = .negated ∧
+    clearFirst.expected .established .negated .established .established = .established ∧
+    reportIfStaying.expected .established .negated .undetermined .negated = .undetermined := by
+  decide
+
+@[legal_model] def flightReport :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 71 "1"
+       "车辆发生交通事故后逃逸的，事故现场目击人员和其他知情人员应当向公安机关交通管理部门或者交通警察举报。举报属实的，公安机关交通管理部门应当给予奖励。"
+     methods := [.literal]
+     conclusion := "车辆肇事逃逸时，现场目击人员或其他知情人员负举报义务。"
+     scopeNote := "核对同一人在事故后的身份。"
+     externalFacts := ["车辆肇事后逃逸、现场目击、其他知情。"] },
+   fun fled witness informed =>
+     fled.and (witness.or informed)⟩
+
+theorem flight_report_trigger (a b c : FactStatus) :
+    (flightReport.expected a b c = .established ↔
+      a = .established ∧ (b = .established ∨ c = .established)) ∧
+    (flightReport.expected a b c = .negated ↔
+      a = .negated ∨ (b = .negated ∧ c = .negated)) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+@[legal_model] def reportReward :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 71 "1"
+       "车辆发生交通事故后逃逸的，事故现场目击人员和其他知情人员应当向公安机关交通管理部门或者交通警察举报。举报属实的，公安机关交通管理部门应当给予奖励。"
+     methods := [.literal]
+     conclusion := "已就逃逸向交管部门或交警举报且属实，交管部门应给予奖励。"
+     scopeNote := "不从存在举报义务推定已举报或举报属实。"
+     externalFacts := ["已作本条举报、举报属实。"] },
+   fun reported trueReport =>
+     reported.and trueReport⟩
+
+theorem reward_requires_verification (a b : FactStatus) :
+    (reportReward.expected a b = .established ↔
+      a = .established ∧ b = .established) ∧
+    (reportReward.expected a b = .negated ↔
+      a = .negated ∨ b = .negated) := by
+  cases a <;> cases b <;> decide
+
+@[legal_model] def responseBreach :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 72 "1"
+       "公安机关交通管理部门接到交通事故报警后，应当立即派交通警察赶赴现场，先组织抢救受伤人员，并采取措施，尽快恢复交通。"
+     methods := [.literal]
+     conclusion := "交管部门接报后，未立即派警、有伤员却未先组织抢救、未采取尽快恢复交通措施，任一项可构成处置缺失。"
+     scopeNote := "检查部门接报后的行为。恢复措施与实际恢复结果分开。"
+     externalFacts := ["部门接报、立即派警赶赴现场、有伤员、先组织抢救、采取尽快恢复交通措施。"] },
+   fun received dispatched injured rescueFirst measures =>
+     received.and (dispatched.not.or ((injured.and rescueFirst.not).or measures.not))⟩
+
+theorem response_breach (a b c d e : FactStatus) :
+    (responseBreach.expected a b c d e = .established ↔
+      a = .established ∧ (b = .negated ∨ (c = .established ∧ d = .negated) ∨ e = .negated)) ∧
+    (responseBreach.expected a b c d e = .negated ↔
+      a = .negated ∨ (b = .established ∧ (c = .negated ∨ d = .established) ∧ e = .established)) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+
+@[legal_model] def custodyBreach :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 72 "2"
+       "交通警察应当对交通事故现场进行勘验、检查，收集证据；因收集证据的需要，可以扣留事故车辆，但是应当妥善保管，以备核查。"
+     methods := [.literal]
+     conclusion := "已因收集证据扣留事故车辆而未妥善保管，构成保管义务违反。"
+     scopeNote := "不将证据收集需要等同于已行使扣留权，不评价扣留依据。"
+     externalFacts := ["因收集证据实际扣留事故车辆、妥善保管。"] },
+   fun retained safeguarded =>
+     retained.and safeguarded.not⟩
+
+theorem custody_after_retention (a b : FactStatus) :
+    (custodyBreach.expected a b = .established ↔
+      a = .established ∧ b = .negated) ∧
+    (custodyBreach.expected a b = .negated ↔
+      a = .negated ∨ b = .established) := by
+  cases a <;> cases b <;> decide
+
+@[legal_model] def findingAndService :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 73 "1"
+       "公安机关交通管理部门应当根据交通事故现场勘验、检查、调查情况和有关的检验、鉴定结论，及时制作交通事故认定书，作为处理交通事故的证据。交通事故认定书应当载明交通事故的基本事实、成因和当事人的责任，并送达当事人。"
+     methods := [.literal]
+     conclusion := "认定书须载明基本事实、成因和当事人责任，并送达当事人。"
+     scopeNote := "只核所列记载和送达。认定书作为证据，不直接确定民事赔偿比例。"
+     externalFacts := ["已制作认定书，分别核实三个记载事项和向当事人送达的情况。"] },
+   fun facts cause liability served =>
+     ((facts.and cause).and liability).and served⟩
+
+theorem finding_and_service (a b c d : FactStatus) :
+    (findingAndService.expected a b c d = .established ↔
+      a = .established ∧ b = .established ∧ c = .established ∧ d = .established) ∧
+    (findingAndService.expected a b c d = .negated ↔
+      a = .negated ∨ b = .negated ∨ c = .negated ∨ d = .negated) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
+@[legal_model] def suitAfterMediation :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 74 "2"
+       "经公安机关交通管理部门调解，当事人未达成协议或者调解书生效后不履行的，当事人可以向人民法院提起民事诉讼。"
+     methods := [.literal]
+     conclusion := "经交管部门调解未达成协议，或者调解书生效后不履行的，可提起民事诉讼。"
+     scopeNote := "仅查第二款。第一款允许当事人就赔偿争议直接起诉，调解并非前置程序。"
+     externalFacts := ["同一赔偿争议已经交管部门调解、已达成协议、调解书已生效、存在生效后不履行。"] },
+   fun mediated agreement effective laterDefault =>
+     mediated.and (agreement.not.or (effective.and laterDefault))⟩
+
+theorem post_mediation_route (a b c d : FactStatus) :
+    (suitAfterMediation.expected a b c d = .established ↔
+      a = .established ∧ (b = .negated ∨ (c = .established ∧ d = .established))) ∧
+    (suitAfterMediation.expected a b c d = .negated ↔
+      a = .negated ∨ (b = .established ∧ (c = .negated ∨ d = .negated))) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
+@[legal_model] def rescueBreach :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 75 "1"
+       "医疗机构对交通事故中的受伤人员应当及时抢救，不得因抢救费用未及时支付而拖延救治。肇事车辆参加机动车第三者责任强制保险的，由保险公司在责任限额范围内支付抢救费用；抢救费用超过责任限额的，未参加机动车第三者责任强制保险或者肇事后逃逸的，由道路交通事故社会救助基金先行垫付部分或者全部抢救费用，道路交通事故社会救助基金管理机构有权向交通事故责任人追偿。"
+     methods := [.literal]
+     conclusion := "受伤人员应获及时抢救，医疗机构不得因抢救费用未及时支付拖延救治。"
+     scopeNote := "核医疗机构救治，不推定付款主体。"
+     externalFacts := ["存在受伤人员、及时抢救、因费用未及时支付而拖延救治。"] },
+   fun injured timely delayedForCost =>
+     injured.and (timely.not.or delayedForCost)⟩
+
+theorem rescue_without_payment (a b c : FactStatus) :
+    (rescueBreach.expected a b c = .established ↔
+      a = .established ∧ (b = .negated ∨ c = .established)) ∧
+    (rescueBreach.expected a b c = .negated ↔
+      a = .negated ∨ (b = .established ∧ c = .negated)) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+@[legal_model] def fundGround :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 75 "1"
+       "医疗机构对交通事故中的受伤人员应当及时抢救，不得因抢救费用未及时支付而拖延救治。肇事车辆参加机动车第三者责任强制保险的，由保险公司在责任限额范围内支付抢救费用；抢救费用超过责任限额的，未参加机动车第三者责任强制保险或者肇事后逃逸的，由道路交通事故社会救助基金先行垫付部分或者全部抢救费用，道路交通事故社会救助基金管理机构有权向交通事故责任人追偿。"
+     methods := [.literal]
+     conclusion := "抢救费用超限、未参保、肇事后逃逸任一项成立，触发救助基金垫付事由。"
+     scopeNote := "只查有抢救费用时的垫付事由，不确定垫付数额、实际支付或追偿。"
+     externalFacts := ["抢救费用超过适用责任限额、肇事车辆已参加交强险、肇事后逃逸。"] },
+   fun overLimit insured fled =>
+     (overLimit.or insured.not).or fled⟩
+
+theorem fund_advance_ground (a b c : FactStatus) :
+    (fundGround.expected a b c = .established ↔
+      a = .established ∨ b = .negated ∨ c = .established) ∧
+    (fundGround.expected a b c = .negated ↔
+      a = .negated ∧ b = .established ∧ c = .negated) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+@[legal_model] def insuredLayer :
+    LegalModel (Nat → Nat → Nat × Nat) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 76 "1"
+       "机动车发生交通事故造成人身伤亡、财产损失的，由保险公司在机动车第三者责任强制保险责任限额范围内予以赔偿；不足的部分，按照下列规定承担赔偿责任："
+     methods := [.literal]
+     conclusion := "保险人在责任限额内赔偿，另列不足部分。"
+     scopeNote := "同一已核定赔偿项目和对应可用限额，单位分。限于有保险且适用本款的事故，不跨分项挪用限额。"
+     externalFacts := ["核定损失、对应交强险可用责任限额。"] },
+   fun loss limit => (min loss limit, loss - min loss limit)⟩
+
+theorem insurance_partition (loss limit : Nat) :
+    (insuredLayer.expected loss limit).1 = min loss limit ∧
+    (insuredLayer.expected loss limit).1 + (insuredLayer.expected loss limit).2 = loss ∧
+    ((insuredLayer.expected loss limit).2 = 0 ↔ loss ≤ limit) := by
+  change min loss limit = min loss limit ∧
+    min loss limit + (loss - min loss limit) = loss ∧ (loss - min loss limit = 0 ↔ loss ≤ limit)
+  omega
+
+@[legal_model] def motorShares :
+    LegalModel (Nat → Nat → Nat → Nat → Option (Nat × Nat × Nat)) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 76 "1.1"
+       "（一）机动车之间发生交通事故的，由有过错的一方承担赔偿责任；双方都有过错的，按照各自过错的比例分担责任。"
+     methods := [.literal]
+     conclusion := "两机动车按过错权重分担不足部分，返回双方分子与共同分母。"
+     scopeNote := "已核定两车权重，单方有过错时另一方权重为零。两者均为零不分配，不对分以下份额取整。"
+     externalFacts := ["核定损失和对应可用责任限额（分）、双方过错权重。"] },
+   fun loss limit a b =>
+     let residual := (insuredLayer.expected loss limit).2
+     if a + b = 0 then none else some (residual * a, residual * b, a + b)⟩
+
+theorem shares_defined (loss limit a b : Nat) :
+    (motorShares.expected loss limit a b).isSome = true ↔ 0 < a + b := by
+  change (if a + b = 0 then none else some (_, _, a + b) : Option (Nat × Nat × Nat)).isSome = true ↔ _
+  split <;> simp_all <;> omega
+
+theorem shares_exact (loss limit a b x y d : Nat)
+    (h : motorShares.expected loss limit a b = some (x, y, d)) :
+    d = a + b ∧ 0 < d ∧ x = (loss - limit) * a ∧ y = (loss - limit) * b ∧
+    min loss limit * d + (x + y) = loss * d := by
+  simp only [motorShares, insuredLayer] at h
+  split at h
+  · contradiction
+  · obtain ⟨rfl, rfl, rfl⟩ := Prod.mk.inj (Option.some.inj h) |>.imp_right Prod.mk.inj
+    have rem : loss - min loss limit = loss - limit := by omega
+    refine ⟨rfl, by omega, by rw [rem], by rw [rem], ?_⟩
+    rw [← Nat.mul_add, ← Nat.add_mul, show min loss limit + (loss - min loss limit) = loss by omega]
+
+theorem one_fen_residual (limit : Nat) :
+    motorShares.expected (limit + 1) limit 1 1 = some (1, 1, 2) ∧
+    motorShares.expected (limit + 1) limit 0 0 = none := by
+  simp [motorShares, insuredLayer, Nat.min_eq_right (Nat.le_succ limit)]
+
+@[legal_model] def offRoadReference :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 77 "1"
+       "车辆在道路以外通行时发生的事故，公安机关交通管理部门接到报案的，参照本法有关规定办理。"
+     methods := [.literal]
+     conclusion := "车辆在道路以外通行时发生事故，交管部门接到报案后参照有关规定办理。"
+     scopeNote := "不先套用道路内事故定义，不由参照办理推出实体赔偿责任。"
+     externalFacts := ["事故在道路以外、车辆正通行、公安机关交通管理部门已接到报案。"] },
+   fun offRoad travelling received =>
+     (offRoad.and travelling).and received⟩
+
+theorem off_road_reference (a b c : FactStatus) :
+    (offRoadReference.expected a b c = .established ↔
+      a = .established ∧ b = .established ∧ c = .established) ∧
+    (offRoadReference.expected a b c = .negated ↔
+      a = .negated ∨ b = .negated ∨ c = .negated) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+end CnLaw.Semantics.Administrative.RoadTraffic.AccidentHandling
