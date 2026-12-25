@@ -52,18 +52,29 @@ theorem immediate_exit_conditions (a b c : FactStatus) :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 70 "2"
        "在道路上发生交通事故，未造成人身伤亡，当事人对事实及成因无争议的，可以即行撤离现场，恢复交通，自行协商处理损害赔偿事宜；不即行撤离现场的，应当迅速报告执勤的交通警察或者公安机关交通管理部门。"
-     methods := [.literal]
-     conclusion := "在本款前述条件下未即行撤离的，应当迅速报告。"
-     scopeNote := "仅查第2款，其他报警义务另计。"
-     externalFacts := ["道路上发生事故、人身伤亡、对事实或成因有争议、已即行撤离。"] },
-   fun onRoad casualty dispute left =>
-     (immediateExit.expected onRoad casualty dispute).and left.not⟩
+     methods := [.literal, .systematic]
+     conclusion := "在道路上发生未造成人身伤亡的交通事故而未即行撤离现场时，不论当事人对事实或成因有无争议，均应当迅速报告。"
+     scopeNote := "结合第70条第2款体系读法与《道路交通安全法实施条例》第86、87条核验留场报告义务；是否对事实或成因有争议不影响本项报告义务。伤亡事故报告另见第70条第1款，设施损毁等特殊情形另见《实施条例》第88条。"
+     supporting :=
+       [⟨⟨⟨.registered "road_traffic_safety_law_impl",
+           "2017-10-07", ArticleId.ordinary 86, "1"⟩,
+          "机动车与机动车、机动车与非机动车在道路上发生未造成人身伤亡的交通事故，当事人对事实及成因无争议的，在记录交通事故的时间、地点、对方当事人的姓名和联系方式、机动车牌号、驾驶证号、保险凭证号、碰撞部位，并共同签名后，撤离现场，自行协商损害赔偿事宜。当事人对交通事故事实及成因有争议的，应当迅速报警。"⟩,
+         .relatedProvision,
+         "《道路交通安全法实施条例》第86条明确机动车相关无伤亡事故当事人对事实及成因有争议的，应当迅速报警。"⟩,
+        ⟨⟨⟨.registered "road_traffic_safety_law_impl",
+           "2017-10-07", ArticleId.ordinary 87, "1"⟩,
+          "非机动车与非机动车或者行人在道路上发生交通事故，未造成人身伤亡，且基本事实及成因清楚的，当事人应当先撤离现场，再自行协商处理损害赔偿事宜。当事人对交通事故事实及成因有争议的，应当迅速报警。"⟩,
+         .relatedProvision,
+         "《道路交通安全法实施条例》第87条明确非机动车与非机动车或者行人无伤亡事故当事人对事实及成因有争议的，应当迅速报警。"⟩]
+     externalFacts := ["道路上发生事故、人身伤亡、对事实或成因有争议（仅作独立性对照输入，不构成留场报告的阻却条件）、已即行撤离。"] },
+   fun onRoad casualty _dispute left =>
+     (onRoad.and casualty.not).and left.not⟩
 
 theorem report_if_staying (a b c d : FactStatus) :
     (reportIfStaying.expected a b c d = .established ↔
-      a = .established ∧ b = .negated ∧ c = .negated ∧ d = .negated) ∧
+      a = .established ∧ b = .negated ∧ d = .negated) ∧
     (reportIfStaying.expected a b c d = .negated ↔
-      a = .negated ∨ b = .established ∨ c = .established ∨ d = .established) := by
+      a = .negated ∨ b = .established ∨ d = .established) := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 @[legal_model] def clearFirst :
@@ -84,12 +95,13 @@ theorem clear_first_conditions (a b c d : FactStatus) :
       a = .negated ∨ b = .established ∨ c = .negated ∨ d = .negated) := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
-/-- 同一轻微财损事故。仅改变成因争议，先撤后议的条件不随之消失。 -/
+/-- 同一轻微财损事故。仅改变成因争议，即行撤离许可被否定，但先撤后议条件与未即行撤离时的迅速报告义务均成立。 -/
 theorem disputed_cause_control :
     immediateExit.expected .established .negated .negated = .established ∧
     immediateExit.expected .established .negated .established = .negated ∧
     clearFirst.expected .established .negated .established .established = .established ∧
-    reportIfStaying.expected .established .negated .undetermined .negated = .undetermined := by
+    reportIfStaying.expected .established .negated .established .negated = .established ∧
+    reportIfStaying.expected .established .negated .undetermined .negated = .established := by
   decide
 
 @[legal_model] def flightReport :
@@ -349,8 +361,8 @@ example : driverRescueReport.reading.source.provision.article = .ordinary 70 := 
 @[legal_model] def art70_2 : LegalModel (List AccidentIssue) :=
   (LawSource.SourceText.inEdition ⟨"cn_04_044", "2021-04-29"⟩ (.ordinary 70) "2"
     "在道路上发生交通事故，未造成人身伤亡，当事人对事实及成因无争议的，可以即行撤离现场，恢复交通，自行协商处理损害赔偿事宜；不即行撤离现场的，应当迅速报告执勤的交通警察或者公安机关交通管理部门。").literalModel
-    "无伤亡且事实和成因无争议时可以即撤、恢复交通、自行协商，未即撤时须迅速报告。"
-    "第70条 2，仅列本处核对事项。适用与否须结合具体事实及相关例外。"
+    "无伤亡且事实和成因无争议时可以即撤、恢复交通、自行协商；无伤亡而未即行撤离现场时（结合《道路交通安全法实施条例》第86、87条，不论对事实及成因有无争议）均须迅速报告。"
+    "第70条 2，仅列本处核对事项。留场报告义务不以事实及成因无争议为前提，适用与否须结合具体事实及相关例外。"
     [.uncontestedExitAndSettlement, .promptReportIfStaying]
 
 @[legal_model] def art70_2Terms : LegalModel.EnumerationMapping art70_2 :=

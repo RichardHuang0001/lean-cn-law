@@ -10,7 +10,7 @@
 
 | 条款 | 核验范围与对照 | 定理 |
 | --- | --- | --- |
-| 70 第 1 至 3 款 | 道路事故中驾驶人遇伤亡须抢救受伤人员并迅速报告。无伤亡且事实、成因无争议时，分别查即行撤离许可和未即行撤离时的报告义务。另查轻微财损且基本事实清楚时的先撤后议。 | `driver_rescue_report`、`immediate_exit_conditions`、`report_if_staying`、`clear_first_conditions`、`disputed_cause_control` |
+| 70 第 1 至 3 款 | 道路事故中驾驶人遇伤亡须抢救受伤人员并迅速报告。无伤亡且事实、成因无争议时，查即行撤离许可；无伤亡而未即行撤离时，结合《道路交通安全法实施条例》第 86、87 条查迅速报告义务（不以事实、成因无争议为前提）。另查轻微财损且基本事实清楚时的先撤后议。 | `driver_rescue_report`、`immediate_exit_conditions`、`report_if_staying`、`clear_first_conditions`、`disputed_cause_control` |
 | 71 | 逃逸时目击者或其他知情人员应举报。交管部门奖励还要有实际举报且属实。 | `flight_report_trigger`、`reward_requires_verification` |
 | 72 第 1、2 款 | 交管部门接报后查立即派警、有伤员时先组织抢救、采取恢复交通措施。另查因取证已扣车却未妥善保管。 | `response_breach`、`custody_after_retention` |
 | 73 | 已制作认定书，核对基本事实、成因、责任记载和送达。认定书是证据，不直接给出民事赔偿比例。 | `finding_and_service` |
