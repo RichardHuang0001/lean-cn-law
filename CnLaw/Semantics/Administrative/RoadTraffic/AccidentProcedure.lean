@@ -119,24 +119,27 @@ theorem on_site_mediation_iff (a b c d : FactStatus) :
    fun insured needsPayment => insured.and needsPayment⟩
 
 theorem insurer_notice_iff (a b : FactStatus) :
-    insurerNotice.expected a b = .established ↔ a = .established ∧ b = .established := by
+    (insurerNotice.expected a b = .established ↔ a = .established ∧ b = .established) ∧
+    (insurerNotice.expected a b = .negated ↔ a = .negated ∨ b = .negated) := by
   cases a <;> cases b <;> decide
 
-@[legal_model] def fundNotice :
-    LegalModel (FactStatus → FactStatus) :=
+@[legal_model] def fundNoticeBreach :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := { provision := ⟨.registered "road_traffic_safety_law_impl",
                    "2017-10-07", .ordinary 90, "2"⟩
                  quotation := "抢救受伤人员需要道路交通事故救助基金垫付费用的，由公安机关交通管理部门通知道路交通事故社会救助基金管理机构。" }
      methods := [.literal]
      conclusion := "抢救需要基金垫付费用时，交管部门通知基金管理机构。"
      scopeNote := "需要垫付由外部核定。保险通知和基金通知可以并存。"
-     externalFacts := ["抢救需基金垫付。"] },
-   fun needsAdvance => needsAdvance⟩
+     externalFacts := ["抢救需基金垫付、已通知基金管理机构。"] },
+   fun needsAdvance notified => needsAdvance.and notified.not⟩
 
-theorem notices_can_coexist :
+theorem notices_can_coexist (a b : FactStatus) :
+    (fundNoticeBreach.expected a b = .established ↔ a = .established ∧ b = .negated) ∧
+    (fundNoticeBreach.expected a b = .negated ↔ a = .negated ∨ b = .established) ∧
     insurerNotice.expected .established .established = .established ∧
-    fundNotice.expected .established = .established ∧
-    fundNotice.expected .undetermined = .undetermined := by decide
+    fundNoticeBreach.expected .established .negated = .established := by
+  cases a <;> cases b <;> decide
 
 @[legal_model] def assessmentBasis :
     LegalModel (FactStatus → FactStatus → FactStatus) :=
@@ -172,6 +175,7 @@ theorem reduction_discretion (f p : FactStatus) :
     (flightLiability.expected f p).1 = f ∧
     ((flightLiability.expected f p).2 = .established ↔
       f = .established ∧ p = .established) ∧
+    ((flightLiability.expected f p).2 = .negated ↔ f = .negated ∨ p = .negated) ∧
     (flightLiability.expected .established .undetermined).2 = .undetermined := by
   cases f <;> cases p <;> decide
 
@@ -188,8 +192,10 @@ theorem reduction_discretion (f p : FactStatus) :
      deliberate.and ((destroyed.or fabricated).or evidenceLost)⟩
 
 theorem tampering_iff (d a b c : FactStatus) :
-    tampering.expected d a b c = .established ↔
-      d = .established ∧ (a = .established ∨ b = .established ∨ c = .established) := by
+    (tampering.expected d a b c = .established ↔
+      d = .established ∧ (a = .established ∨ b = .established ∨ c = .established)) ∧
+    (tampering.expected d a b c = .negated ↔
+      d = .negated ∨ (a = .negated ∧ b = .negated ∧ c = .negated)) := by
   cases d <;> cases a <;> cases b <;> cases c <;> decide
 
 @[legal_model] def findingLate :
@@ -210,6 +216,9 @@ theorem tampering_iff (d a b c : FactStatus) :
 theorem finding_clocks (n : Nat) (other : Option Nat) :
     (findingLate.expected .negated (some n) other = .established ↔ 10 < n) ∧
     (findingLate.expected .established other (some n) = .established ↔ 5 < n) ∧
+    (findingLate.expected .negated (some n) other = .negated ↔ n ≤ 10) ∧
+    (findingLate.expected .established other (some n) = .negated ↔ n ≤ 5) ∧
+    findingLate.expected .undetermined none other = .undetermined ∧
     findingLate.expected .established other none = .undetermined ∧
     findingLate.expected .negated none other = .undetermined ∧
     findingLate.expected .undetermined (some n) other = .undetermined := by
@@ -237,13 +246,15 @@ theorem finding_endpoints :
      ((dispute.and unanimous).and written).and timely⟩
 
 theorem written_request_iff (d u w : FactStatus) (n : Nat) :
-    writtenRequest.expected d u w (some n) = .established ↔
-      d = .established ∧ u = .established ∧ w = .established ∧ n ≤ 10 := by
+    (writtenRequest.expected d u w (some n) = .established ↔
+      d = .established ∧ u = .established ∧ w = .established ∧ n ≤ 10) ∧
+    (writtenRequest.expected d u w (some n) = .negated ↔
+      d = .negated ∨ u = .negated ∨ w = .negated ∨ ¬ n ≤ 10) := by
   by_cases h : n ≤ 10 <;> cases d <;> cases u <;> cases w <;>
     simp [writtenRequest, FactStatus.and, h]
 
-theorem missing_receipt :
-    writtenRequest.expected .established .established .established none = .undetermined := by decide
+theorem missing_receipt (d u w : FactStatus) :
+    writtenRequest.expected d u w none = ((d.and u).and w).and .undetermined := by rfl
 
 @[legal_model] def startEvents :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus × FactStatus) :=
@@ -258,10 +269,21 @@ theorem missing_receipt :
      (death.and funeralEnded, injury.and (treatmentEnded.or rated), property.and lossFixed)⟩
 
 theorem injury_alternatives (d f i t r p l : FactStatus) :
-    (startEvents.expected d f i t r p l).2.1 = .established ↔
-      i = .established ∧ (t = .established ∨ r = .established) := by
-  change i.and (t.or r) = .established ↔ _
-  cases i <;> cases t <;> cases r <;> decide
+    let out := startEvents.expected d f i t r p l
+    (out.1 = .established ↔ d = .established ∧ f = .established) ∧
+    (out.1 = .negated ↔ d = .negated ∨ f = .negated) ∧
+    (out.2.1 = .established ↔ i = .established ∧ (t = .established ∨ r = .established)) ∧
+    (out.2.1 = .negated ↔ i = .negated ∨ (t = .negated ∧ r = .negated)) ∧
+    (out.2.2 = .established ↔ p = .established ∧ l = .established) ∧
+    (out.2.2 = .negated ↔ p = .negated ∨ l = .negated) := by
+  dsimp [startEvents]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · cases d <;> cases f <;> decide
+  · cases d <;> cases f <;> decide
+  · cases i <;> cases t <;> cases r <;> decide
+  · cases i <;> cases t <;> cases r <;> decide
+  · cases p <;> cases l <;> decide
+  · cases p <;> cases l <;> decide
 
 theorem mixed_starts :
     startEvents.expected .negated .undetermined .established .undetermined .established
@@ -282,6 +304,7 @@ theorem mixed_starts :
 
 theorem mediation_clock (n : Nat) :
     (mediationLate.expected (some n) = .established ↔ 10 < n) ∧
+    (mediationLate.expected (some n) = .negated ↔ n ≤ 10) ∧
     mediationLate.expected none = .undetermined := by simp [mediationLate]
 
 theorem independent_windows :
@@ -319,6 +342,11 @@ theorem settlement_effective_iff (a b c : FactStatus) :
      scopeNote := "限普通申请阶段，诉讼事实单独核定。"
      externalFacts := ["赔偿争议、已提起民事诉讼。"] },
    fun dispute suitFiled => dispute.and suitFiled⟩
+
+theorem litigation_bar_iff (d f : FactStatus) :
+    (litigationBar.expected d f = .established ↔ d = .established ∧ f = .established) ∧
+    (litigationBar.expected d f = .negated ↔ d = .negated ∨ f = .negated) := by
+  cases d <;> cases f <;> decide
 
 theorem ordinary_application_blocked (u w : FactStatus) (t : Option Nat) :
     (writtenRequest.expected .established u w t).and

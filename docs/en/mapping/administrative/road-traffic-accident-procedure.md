@@ -12,9 +12,9 @@ A written request on day 10 after receipt meets the time condition. Mediation it
 | 87(1) | For two non-motor vehicles or a non-motor vehicle and pedestrian, check the no-casualty and clarity conditions for clearing before talks. | `clear_before_talks_iff` |
 | 88(1) | When a motor vehicle damages facilities and can move, check reporting, waiting and moving clear without leaving. | `move_without_leaving_iff` |
 | 89(1) | For an officer at the scene, check the conditions for ordering clearance, including a prior record. | `order_clearance_iff` |
-| 89(2) | Check permission for on-site mediation after a joint request, separately from the written application. | `on_site_mediation_iff` |
+| 89(2) | For no casualty, clear facts and a movable motor vehicle, check permission for on-site mediation after a joint request, separately from the written application. | `on_site_mediation_iff` |
 | 90(1) | Notify the insurer if the vehicle is insured and rescue requires insurer payment. | `insurer_notice_iff` |
-| 90(2) | A separate need for rescue advances triggers notice to the fund manager. Both notices can apply. | `notices_can_coexist` |
+| 90(2) | Check failure to notify the fund manager when an advance is needed, even if the insurer also needs notice. | `notices_can_coexist` |
 | 91(1) | Check both causal role and severity of fault without inferring a damages percentage. | `assessment_basis_iff` |
 | 92(1) | Flight triggers the full-liability rule. Proven fault of the other party opens discretion to reduce liability. | `reduction_discretion` |
 | 92(2) | Intentional scene destruction, fabrication or destruction of evidence is a separate ground for full liability. | `tampering_iff` |
@@ -23,7 +23,7 @@ A written request on day 10 after receipt meets the time condition. Mediation it
 | 94(2) | Keep death, injury and property-loss start events independent, including alternative injury dates. | `injury_alternatives` · `mixed_starts` |
 | 95(1) | The ten-day mediation period runs from its own start event, independently of receipt of the finding. | `mediation_clock` · `independent_windows` |
 | 95(1) | An agreement and a prepared mediation document still require all parties’ signatures for effectiveness. | `settlement_effective_iff` |
-| 96(1) | A prior civil filing bars acceptance even if an ordinary written request meets the other conditions. | `ordinary_application_blocked` |
+| 96(1) | A prior civil filing bars acceptance even if an ordinary written request meets the other conditions. | `litigation_bar_iff` · `ordinary_application_blocked` |
 | 96(2) | A civil filing during mediation ends that mediation. | `mediation_ends_iff` |
 | 97(1) | For an off-road vehicle accident, receiving a report activates the reference procedure without deciding civil liability. | `off_road_procedure_iff` |
 

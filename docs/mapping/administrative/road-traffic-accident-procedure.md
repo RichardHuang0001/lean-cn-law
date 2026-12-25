@@ -14,7 +14,7 @@
 | 89(1) | 在接报处置现场，无伤亡、事实清楚且机动车可以移动时，记录事故情况后应责令撤离并恢复交通。 | `order_clearance_iff` |
 | 89(2) | 符合前款事故情形且当事人共同请求时，交警可以当场调解损害赔偿争议。 | `on_site_mediation_iff` |
 | 90(1) | 投保机动车发生事故且抢救需要保险公司支付费用时，交管部门通知保险公司。 | `insurer_notice_iff` |
-| 90(2) | 抢救需要基金垫付费用时，交管部门通知基金管理机构。 | `notices_can_coexist` |
+| 90(2) | 抢救需要基金垫付却未通知基金管理机构时，通知义务未履行。 | `notices_can_coexist` |
 | 91(1) | 交管部门确定事故责任须同时考虑行为对事故的作用及过错严重程度。 | `assessment_basis_iff` |
 | 92(1) | 逃逸触发全部责任规则。有证据证明对方也有过错时，可以减轻。 | `reduction_discretion` |
 | 92(2) | 故意破坏现场、伪造现场或毁灭证据中的任一情形触发全责。 | `tampering_iff` |
@@ -23,7 +23,7 @@
 | 94(2) | 死亡、致伤及财损的调解起点分别对应丧葬结束、治疗终结或定残、确定损失。 | `injury_alternatives`、`mixed_starts` |
 | 95(1) | 交管部门调解期限十日，超过十日才判逾期。 | `mediation_clock`、`independent_windows` |
 | 95(1) | 调解达成协议后，制作的调解书经各方共同签字生效。 | `settlement_effective_iff` |
-| 96(1) | 赔偿争议已向法院提起民事诉讼时，交管部门不再受理调解申请。 | `ordinary_application_blocked` |
+| 96(1) | 赔偿争议已向法院提起民事诉讼时，交管部门不再受理调解申请。 | `litigation_bar_iff`、`ordinary_application_blocked` |
 | 96(2) | 交管调解期间当事人就该争议提起民事诉讼，调解终止。 | `mediation_ends_iff` |
 | 97(1) | 车辆在道路以外发生事故，交管部门接报后参照道路交通安全法和本条例处理。 | `off_road_procedure_iff` |
 
