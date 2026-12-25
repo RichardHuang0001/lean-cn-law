@@ -36,7 +36,10 @@ attribute [legal_auxiliary "牵引车类别未知时的三值认识边界"] Pull
 
 /-- In a proposed towing operation, item 1 calls for one trailer with
 compliant lighting/signalling, brakes, coupling, safeguards and other equipment.
-In item 2, "以下" includes 700 kg. Gross mass is distinct from payload capacity. -/
+In item 2, "以下" includes 700 kg. Gross mass is distinct from payload capacity.
+The main reading extends the last sentence of item 2 to every listed puller.
+See itemTwoOnly for the competing reading confined to small passenger cars.
+Unknown puller class leaves the assessment undetermined. -/
 @[legal_model] def trailerConditions (p : Puller) (t : Trailer) : Fact :=
   let one := match t.count with
     | some n => if n = 1 then Fact.yes else .no
@@ -283,11 +286,34 @@ open Generated
 
 @[legal_model] def reg56ModelBinding : LegalModel (Puller → Trailer → Fact) :=
   ⟨{ source := sourceReg56
-     methods := [.literal]
-     conclusion := "实施条例第56条规定各类机动车牵引挂车台数、国标装置、小型客车700千克以下/旅居挂车、货车载质量上限及各类挂车一律不得载人。"
-     scopeNote := "700千克以下含本数700000克；拖拉机牵引合标不免除高速公路禁入。"
+     methods := [.literal, .systematic]
+     conclusion := "实施条例第56条规定各类机动车牵引挂车台数、国标装置、小型客车700千克以下/旅居挂车、货车载质量上限。主模型把第（二）项末句的禁载人要求适用于各类获准牵引的车型。"
+     scopeNote := "牵引车型未查明时保留未定。700千克以下含本数700000克；拖拉机牵引合标不免除高速公路禁入。"
      externalFacts := ["牵引车型、挂车数量与国标、旅居属性、总质量与载质量及是否载人。"] },
    trailerConditions⟩
+
+/-- Hold equipment, count and weights fixed. Under the narrower reading,
+item 1 has no passenger test, so use the neutral input for that test only. -/
+@[legal_model] def itemTwoOnly : LegalModel (Puller → Trailer → Fact) :=
+  ⟨{ source := sourceReg56
+     methods := [.literal]
+     conclusion := "对照读法仅在第（二）项的小型载客汽车分支检查挂车载人。"
+     scopeNote := "仅检验句位对第56条的影响，不推出其他法源允许载人。"
+     externalFacts := ["牵引车型、挂车数量与国标、旅居属性、总质量与载质量及是否载人。"] },
+   fun p t => match p with
+     | .truck | .semiTractor | .tractor => trailerConditions p { t with carryingPeople := .no }
+     | _ => trailerConditions p t⟩
+
+theorem passenger_scope_split (capacity : Nat) :
+    let t := { sample with
+      carryingPeople := Fact.yes
+      trailerPayloadCapacityG := some capacity
+      truckPayloadCapacityG := some capacity }
+    trailerConditions .truck t = .no ∧ itemTwoOnly.expected .truck t = .yes ∧
+    trailerConditions .smallPassengerCar t = .no ∧
+    itemTwoOnly.expected .smallPassengerCar t = .no ∧
+    trailerConditions .unknown t = .unknown ∧ itemTwoOnly.expected .unknown t = .unknown := by
+  simp [sample, trailerConditions, itemTwoOnly, atMost, Fact.both, Fact.either, Fact.negate]
 
 @[legal_model] def pullerScope : LegalModel (List Puller) :=
   ⟨reg56ModelBinding.reading,
