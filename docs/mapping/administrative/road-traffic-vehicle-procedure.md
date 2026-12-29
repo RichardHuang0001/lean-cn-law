@@ -18,9 +18,9 @@
 | 11 | 补发按收到申请起算，档案核实不重置起点。比较第 15 日和第 16 日，缺少日数保留待核。 | `replacement_deadline`、`replacement_boundary` |
 | 12 | 税务部门、保险机构在交管办公场所集中办理相关事项的许可。 | `central_service_iff` |
 | 13(1, 3) | 分别检查指定车型后部放大牌号和车身标识或广告影响安全驾驶。 | `rear_number_breach_iff`、`marking_breach_iff` |
-| 14 | “用于公路营运的”只限制载客汽车，还是也限制重型载货汽车和半挂牵引车？在分步实施已适用且后两类车辆不用于公路营运时，前一读法肯定、后一读法否定。 | `recorder_qualifier`、`recorder_phase` |
+| 14 | “用于公路营运的”只限制载客汽车，还是也限制重型载货汽车和半挂牵引车？在分步实施已适用且后两类车辆不用于公路营运时，前一读法肯定、后一读法否定。两种候选解释（`passengerQualifier`、`allVehiclesQualifier`）均待核实，仅在分步实施已适用时比较候选主张。`recorderScope` 对全部 81 组输入分别刻画肯定、否定和其余待核状态。 | `recorder_status_iff`、`recorder_qualifier`、`recorder_phase` |
 | 15(1) | 安检机构实施检验时未遵守国家检验标准。 | `test_standard_breach_iff` |
-| 16 | 以注册后整月龄选取间隔，分别核对 48、60、72、120、180 月及其后一月。营运机动车同一规定期限内已检合格的，另查不再重复检验。 | `interval_range`、`inspection_bands`、`interval_endpoints`、`no_repeat_iff` |
+| 16 | 在注册后各整月对应日逐档证明五类车辆的全部间隔，不推断月内日期。分别核对 48、60、72、120、180 月及其后一月。营运机动车同一规定期限内已检合格的，另查不再重复检验。 | `interval_range`、`inspection_bands`、`interval_endpoints`、`no_repeat_iff` |
 | 17 | 已注册车辆行驶证登记内容与实车不符或未依规提供交强险凭证，任一项足以不予通过。排除这两项仍不能推定合格。 | `refuse_pass_iff`、`refusal_with_unknown` |
 | 18 | 核对四类特种车、标志图案或警报器灯具事项及国务院公安部门的制定权限。 | `equipment_rule_scope_iff` |
 

@@ -27,6 +27,8 @@ open CnLaw CnLaw.Organization
      scopeNote := "仅区分登记类型，另行备案不计为第六类。" },
    [.initial, .change, .transfer, .mortgage, .cancellation]⟩
 
+example : registrationKinds.reading.source.provision.article = .ordinary 4 := rfl
+
 @[legal_model] def registrationKindsTerms : LegalModel.EnumerationMapping registrationKinds :=
   registrationKinds.mapAtoms
     [("注册登记", .initial),
@@ -374,6 +376,47 @@ theorem marking_breach_iff (a b : FactStatus) :
      (phase.and ((passenger.and commercialRoad).or heavyOrSemi),
       phase.and ((passenger.or heavyOrSemi).and commercialRoad))⟩
 
+structure RecorderFacts where
+  passenger : FactStatus
+  heavyOrSemi : FactStatus
+  commercialRoad : FactStatus
+  phase : FactStatus
+
+/-- 分步实施已覆盖该车时，比较两种修饰范围。两者均待实务核对。 -/
+def passengerQualifier : Interpretation.Candidate RecorderFacts where
+  id := "recorder-passenger-only"
+  provisionId := "road_traffic_safety_law_impl#art14"
+  methods := [.literal]
+  basis := { kind := .adminRegulation
+             sourceTitle := "道路交通安全法实施条例第十四条"
+             effectiveDate := some 20171007
+             scopeNote := "用于公路营运的仅修饰载客汽车。" }
+  status := .unverified
+  applies := fun f => f.phase = .established
+  holds := fun f =>
+    (recorderScope.expected f.passenger f.heavyOrSemi f.commercialRoad f.phase).1 = .established
+
+def allVehiclesQualifier : Interpretation.Candidate RecorderFacts :=
+  { passengerQualifier with
+    id := "recorder-all-listed"
+    basis := { passengerQualifier.basis with scopeNote := "用于公路营运的修饰全部列举车型。" }
+    holds := fun f =>
+      (recorderScope.expected f.passenger f.heavyOrSemi f.commercialRoad f.phase).2 = .established }
+
+theorem recorder_status_iff (p h c phase : FactStatus) :
+    ((recorderScope.expected p h c phase).1 = .established ↔
+      phase = .established ∧ ((p = .established ∧ c = .established) ∨ h = .established)) ∧
+    ((recorderScope.expected p h c phase).1 = .negated ↔
+      phase = .negated ∨ ((p = .negated ∨ c = .negated) ∧ h = .negated)) ∧
+    ((recorderScope.expected p h c phase).2 = .established ↔
+      phase = .established ∧ (p = .established ∨ h = .established) ∧ c = .established) ∧
+    ((recorderScope.expected p h c phase).2 = .negated ↔
+      phase = .negated ∨ (p = .negated ∧ h = .negated) ∨ c = .negated) := by
+  cases p <;> cases h <;> cases c <;> cases phase <;> decide
+
+example : recorderScope.expected .established .established .negated .undetermined =
+    (.undetermined, .negated) := by decide
+
 theorem recorder_qualifier (p h c phase : FactStatus) :
     (recorderScope.expected p h c phase).1 = .established ∧
     (recorderScope.expected p h c phase).2 = .negated ↔
@@ -452,11 +495,14 @@ theorem interval_range (v : InspectionClass) (m : Nat) :
   all_goals decide
 
 theorem inspection_bands (m : Nat) :
+    (intervalMonths.expected .commercialPassenger m = 12 ↔ m ≤ 60) ∧
     (intervalMonths.expected .commercialPassenger m = 6 ↔ 60 < m) ∧
+    (intervalMonths.expected .freightOrLargeMediumPrivate m = 12 ↔ m ≤ 120) ∧
     (intervalMonths.expected .freightOrLargeMediumPrivate m = 6 ↔ 120 < m) ∧
     (intervalMonths.expected .smallMicroPrivate m = 24 ↔ m ≤ 72) ∧
     (intervalMonths.expected .smallMicroPrivate m = 12 ↔ 72 < m ∧ m ≤ 180) ∧
     (intervalMonths.expected .smallMicroPrivate m = 6 ↔ 180 < m) ∧
+    (intervalMonths.expected .motorcycle m = 12 ↔ 48 < m) ∧
     (intervalMonths.expected .motorcycle m = 24 ↔ m ≤ 48) ∧
     intervalMonths.expected .tractorOrOther m = 12 := by
   by_cases h : m ≤ 72 <;> by_cases k : m ≤ 180 <;>
