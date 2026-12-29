@@ -32,9 +32,9 @@ This topic formalizes Articles 45–46 and 48–56 (11 articles) of the Road Tra
 | 46 | Absence of signals and staff at a rail crossing | `CnLaw.Semantics.RoadTrafficStops` | `rail_fallback_iff` |
 | 48 | Highway law referral and traffic safety impact | `CnLaw.Semantics.RoadTrafficLoads` | `highway_referral_independent` |
 | 49 | Counting exempt children on a full coach | `CnLaw.Semantics.RoadTrafficLoads` | `full_coach_difference_iff` |
-| 50 | Overlapping rules for workers on trucks on urban expressways | `CnLaw.Semantics.RoadTrafficLoads` | `urban_expressway_overlap` |
-| 52 | Warning sign distance for expressway breakdowns | `CnLaw.Semantics.RoadTrafficWarnings` | `expressway_distance_priority` |
+| 50 | Passenger ban for freight vehicles and protection when workers must ride aboard | `CnLaw.Semantics.RoadTrafficLoads` | `freight_passenger_and_worker_iff` |
+| 52 | Hazard lights, moving clear, warnings and reporting when a breakdown requires stopping for repairs | `CnLaw.Semantics.RoadTrafficWarnings` | `breakdown_duty_iff` |
 | 53 | Conditions for emergency vehicle exemptions | `CnLaw.Semantics.RoadTrafficSpecial` | `emergency_exemption_iff` |
 | 54 | Lane exceptions and direction of travel for working vehicles | `CnLaw.Semantics.RoadTrafficSpecial` | `lane_exception_preserves_direction` |
 | 55 | Expressway exclusion of tractors | `CnLaw.Semantics.RoadTrafficSpecial` | `tractor_expressway_consistency` |
-| 56 | Facility exceptions and independent stopping bans | `CnLaw.Semantics.RoadTrafficStops` | `facility_exception_preserves_landmark` |
+| 56 | Temporary stops obstructing vehicles or pedestrians and independent location bans | `CnLaw.Semantics.RoadTrafficStops` | `combined_stop_ban_iff` |

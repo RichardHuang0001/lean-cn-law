@@ -31,7 +31,7 @@
 
 | 法条 | 核验问题 | 命名空间 | 定理 |
 | --- | --- | --- | --- |
-| 25 | 限制性信号变更的公告义务 | `CnLaw.Semantics.RoadTrafficIndications` | `restrictive_change_notice` |
+| 25 | 信号及时变更、限制性变更的提前公告与广泛宣传 | `CnLaw.Semantics.RoadTrafficIndications` | `signal_change_duties_iff` |
 | 27 | 无人看守铁路道口的提前提示 | `CnLaw.Semantics.RoadTrafficIndications` | `unattended_requires_advance` |
 | 30 | 道路或设施受损时交管部门采取措施的条件 | `CnLaw.Semantics.RoadTrafficFacilities` | `police_response_iff` |
 | 32 | 道路施工还需交管部门同意的条件 | `CnLaw.Semantics.RoadTrafficWorks` | `additional_consent` |
@@ -49,4 +49,4 @@
 | 63 | 行人禁止行为的适用场景 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `conduct_cases` |
 | 64 | 需要带领通行的情形 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `escort_cases` |
 | 65 | 铁路道口信号、管理人员与安全确认 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `rail_cases` |
-| 66 | 乘车行为及妨碍安全驾驶的对照 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `conduct_controls` |
+| 66 | 乘车人携带危险物品、向车外抛洒物品和影响安全驾驶的禁令 | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `passenger_conduct_iff` |

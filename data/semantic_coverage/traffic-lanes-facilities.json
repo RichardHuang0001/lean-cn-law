@@ -3,7 +3,7 @@
     "law_id": "cn_04_044",
     "article": "25",
     "module": "CnLaw.Semantics.Administrative.RoadTraffic.Indications",
-    "theorem": "CnLaw.Semantics.RoadTrafficIndications.restrictive_change_notice"
+    "theorem": "CnLaw.Semantics.RoadTrafficIndications.signal_change_duties_iff"
   },
   {
     "law_id": "cn_04_044",
@@ -111,6 +111,6 @@
     "law_id": "cn_04_044",
     "article": "66",
     "module": "CnLaw.Semantics.Administrative.RoadTraffic.WalkingAcceptance",
-    "theorem": "CnLaw.Semantics.RoadTrafficWalkingAcceptance.conduct_controls"
+    "theorem": "CnLaw.Semantics.RoadTrafficWalkingAcceptance.passenger_conduct_iff"
   }
 ]

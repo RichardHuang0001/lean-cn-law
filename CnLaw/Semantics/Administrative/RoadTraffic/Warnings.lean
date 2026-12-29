@@ -22,6 +22,19 @@ open RoadTrafficExpressway (visibilityTier weatherDutyTrigger rampDutyTrigger)
     | .continuousHazards | .warnApproachingTraffic => f.difficultToMove
     | .promptReport => f.difficultToMove.both reportNecessary
 
+theorem breakdown_duty_iff (f : Facts) (necessary : Fact) (d : BreakdownDuty) :
+    breakdownDuty f necessary d = .yes ↔
+      (f.breakdown = .yes ∧ f.needsStopForRepair = .yes) ∧
+      match d with
+      | .immediateHazards => True
+      | .moveClear => f.difficultToMove = .no
+      | .continuousHazards | .warnApproachingTraffic => f.difficultToMove = .yes
+      | .promptReport => f.difficultToMove = .yes ∧ necessary = .yes := by
+  have both (a b : Fact) : a.both b = .yes ↔ a = .yes ∧ b = .yes := by
+    cases a <;> cases b <;> decide
+  have neg (a : Fact) : a.negate = .yes ↔ a = .no := by cases a <;> decide
+  cases d <;> simp [breakdownDuty, both, neg]
+
 @[legal_auxiliary "实施条例第60条故障或事故警示与灯光义务分派标签"] inductive IncidentDuty where
   | hazards | rearSign | outline | rearPosition
   deriving DecidableEq, Repr

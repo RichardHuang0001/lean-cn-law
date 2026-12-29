@@ -177,6 +177,12 @@ The need to carry workers activates a safety duty, without authorizing the trip.
 @[legal_model] def workerProtectionDuty (freightVehicle needsWorkersAboard : Fact) : Fact :=
   freightVehicle.both needsWorkersAboard
 
+theorem freight_passenger_and_worker_iff (freight passengers workersNeeded : Fact) :
+    (freightPassengerBan freight passengers = .yes ↔ freight = .yes ∧ passengers = .yes) ∧
+    (workerProtectionDuty freight workersNeeded = .yes ↔
+      freight = .yes ∧ workersNeeded = .yes) := by
+  cases freight <;> cases passengers <;> cases workersNeeded <;> decide
+
 @[legal_model] def workerOnCargoBan (loadAboveSideboards ridingOnGoods : Fact) : Fact :=
   loadAboveSideboards.both ridingOnGoods
 
@@ -301,16 +307,16 @@ open Generated
     (TextPosition.ofPath? corpusDigest? RoadTrafficSafetyLawImpl.sec_85 [1]).isSome = true := by decide
 
 @[legal_source] def sourceLaw48 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 48, "1-3"⟩
-  quotation := "机动车载物应当符合核定的载质量，严禁超载；载物的长、宽、高不得违反装载要求，不得遗洒、飘散载运物。机动车运载超限的不可解体的物品，影响交通安全的，应当按照公安机关交通管理部门指定的时间、路线、速度行驶，悬挂明显标志。在公路上运载超限的不可解体的物品，并应当依照公路法的规定执行。机动车载运爆炸物品、易燃易爆化学物品以及剧毒、放射性等危险物品，应当经公安机关批准后，按指定的时间、路线、速度行驶，悬挂警示标志并采取必要的安全措施。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 48, "0"⟩
+  quotation := "机动车载物应当符合核定的载质量，严禁超载；载物的长、宽、高不得违反装载要求，不得遗洒、飘散载运物。\n机动车运载超限的不可解体的物品，影响交通安全的，应当按照公安机关交通管理部门指定的时间、路线、速度行驶，悬挂明显标志。在公路上运载超限的不可解体的物品，并应当依照公路法的规定执行。\n机动车载运爆炸物品、易燃易爆化学物品以及剧毒、放射性等危险物品，应当经公安机关批准后，按指定的时间、路线、速度行驶，悬挂警示标志并采取必要的安全措施。"
 
 @[legal_source] def sourceLaw49 : LawSource.SourceText where
   provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 49, "1"⟩
   quotation := "机动车载人不得超过核定的人数，客运机动车不得违反规定载货。"
 
 @[legal_source] def sourceLaw50 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 50, "1-2"⟩
-  quotation := "禁止货运机动车载客。货运机动车需要附载作业人员的，应当设置保护作业人员的安全措施。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 50, "0"⟩
+  quotation := "禁止货运机动车载客。\n货运机动车需要附载作业人员的，应当设置保护作业人员的安全措施。"
 
 @[legal_source] def sourceLaw51 : LawSource.SourceText where
   provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 51, "1"⟩

@@ -27,13 +27,13 @@
     "law_id": "cn_04_044",
     "article": "50",
     "module": "CnLaw.Semantics.Administrative.RoadTraffic.Loads",
-    "theorem": "CnLaw.Semantics.RoadTrafficLoads.urban_expressway_overlap"
+    "theorem": "CnLaw.Semantics.RoadTrafficLoads.freight_passenger_and_worker_iff"
   },
   {
     "law_id": "cn_04_044",
     "article": "52",
     "module": "CnLaw.Semantics.Administrative.RoadTraffic.Warnings",
-    "theorem": "CnLaw.Semantics.RoadTrafficWarnings.expressway_distance_priority"
+    "theorem": "CnLaw.Semantics.RoadTrafficWarnings.breakdown_duty_iff"
   },
   {
     "law_id": "cn_04_044",
@@ -57,6 +57,6 @@
     "law_id": "cn_04_044",
     "article": "56",
     "module": "CnLaw.Semantics.Administrative.RoadTraffic.Stops",
-    "theorem": "CnLaw.Semantics.RoadTrafficStops.facility_exception_preserves_landmark"
+    "theorem": "CnLaw.Semantics.RoadTrafficStops.combined_stop_ban_iff"
   }
 ]

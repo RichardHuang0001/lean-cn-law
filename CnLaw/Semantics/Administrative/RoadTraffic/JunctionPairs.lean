@@ -235,17 +235,17 @@ the other vehicle to pass first. Model only the two conflicting movements. -/
 @[legal_source] def sourceReg52Local : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 52, "1"⟩
-  quotation := "没有交通标志、标线控制的，在进入路口前停车瞭望，让右方道路的来车先行；"
+  quotation := "机动车通过没有交通信号灯控制也没有交通警察指挥的交叉路口，除应当遵守第五十一条第(二)项、第(三)项的规定外，还应当遵守下列规定：\n(一)有交通标志、标线控制的，让优先通行的一方先行；\n(二)没有交通标志、标线控制的，在进入路口前停车瞭望，让右方道路的来车先行；\n(三)转弯的机动车让直行的车辆先行；\n(四)相对方向行驶的右转弯的机动车让左转弯的车辆先行。"
 
 @[legal_source] def sourceReg68Local : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 68, "1"⟩
-  quotation := "转弯的非机动车让直行的车辆、行人优先通行；"
+  quotation := "非机动车通过有交通信号灯控制的交叉路口，应当按照下列规定通行：\n(一)转弯的非机动车让直行的车辆、行人优先通行；\n(二)遇有前方路口交通阻塞时，不得进入路口；\n(三)向左转弯时，靠路口中心点的右侧转弯；\n(四)遇有停止信号时，应当依次停在路口停止线以外。没有停止线的，停在路口以外；\n(五)向右转弯遇有同方向前车正在等候放行信号时，在本车道内能够转弯的，可以通行；不能转弯的，依次等候。"
 
 @[legal_source] def sourceReg69Local : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",
     "2017-10-07", ArticleId.ordinary 69, "1"⟩
-  quotation := "非机动车通过没有交通信号灯控制也没有交通警察指挥的交叉路口，除应当遵守第六十八条第(一)项、第(二)项和第(三)项的规定外，还应当遵守下列规定："
+  quotation := "非机动车通过没有交通信号灯控制也没有交通警察指挥的交叉路口，除应当遵守第六十八条第(一)项、第(二)项和第(三)项的规定外，还应当遵守下列规定：\n(一)有交通标志、标线控制的，让优先通行的一方先行；\n(二)没有交通标志、标线控制的，在路口外慢行或者停车瞭望，让右方道路的来车先行；\n(三)相对方向行驶的右转弯的非机动车让左转弯的车辆先行。"
 
 @[legal_model] def junctionPairsBinding :
     LegalModel ((PedestrianFacts → ControlFacts → PedestrianRule → Assessment) ×
@@ -416,6 +416,16 @@ private def crossingPedestrian : PedestrianFacts :=
 @[legal_auxiliary "用于存在性证明的有信号灯人行横道成对场景常量"]
 private def signalledCrosswalk : Scene :=
   controlled { unmarked with pedestrian := crossingPedestrian }
+
+theorem crosswalk_duties_iff (p : PedestrianFacts) (c : ControlFacts) :
+    (assessPedestrian p c .slowAtCrosswalk = .applies ↔
+      p.motorPassingCrosswalk = .yes ∧ c.officerDirectsHere = .no) ∧
+    (assessPedestrian p c .stopAndYieldAtCrosswalk = .applies ↔
+      p.motorPassingCrosswalk = .yes ∧ p.crossingThatCrosswalk = .yes ∧
+      c.officerDirectsHere = .no) := by
+  simp only [assessPedestrian]
+  cases p.motorPassingCrosswalk <;> cases p.crossingThatCrosswalk <;>
+    cases c.officerDirectsHere <;> decide
 
 theorem controlled_crosswalk_preserves_independent_duties :
     ∃ s : Scene, s.assessMotor .followJunctionControl = .applies ∧

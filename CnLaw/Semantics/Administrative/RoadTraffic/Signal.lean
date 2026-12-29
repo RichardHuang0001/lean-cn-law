@@ -163,8 +163,8 @@ statutory classification for non-phase rules. -/
 
 @[legal_source] def sourceReg38 : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",
-    "2017-10-07", ArticleId.ordinary 38, "1"⟩
-  quotation := "机动车信号灯和非机动车信号灯表示：(一)绿灯亮时，准许车辆通行，但转弯的车辆不得妨碍被放行的直行车辆、行人通行；(二)黄灯亮时，已越过停止线的车辆可以继续通行；(三)红灯亮时，禁止车辆通行。在未设置非机动车信号灯和人行横道信号灯的路口，非机动车和行人应当按照机动车信号灯的表示通行。红灯亮时，右转弯的车辆在不妨碍被放行的车辆、行人通行的情况下，可以通行。"
+    "2017-10-07", ArticleId.ordinary 38, "0"⟩
+  quotation := "机动车信号灯和非机动车信号灯表示：\n(一)绿灯亮时，准许车辆通行，但转弯的车辆不得妨碍被放行的直行车辆、行人通行；\n(二)黄灯亮时，已越过停止线的车辆可以继续通行；\n(三)红灯亮时，禁止车辆通行。\n在未设置非机动车信号灯和人行横道信号灯的路口，非机动车和行人应当按照机动车信号灯的表示通行。\n红灯亮时，右转弯的车辆在不妨碍被放行的车辆、行人通行的情况下，可以通行。"
 
 @[legal_source] def sourceReg51Local : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",

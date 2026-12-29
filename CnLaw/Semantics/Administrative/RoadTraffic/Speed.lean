@@ -350,8 +350,8 @@ example : withinLimit 45000
     withinLimit 45000 (assessSpecialLimit fogScenario .lowVisibilityWeather) = .no := by decide
 
 @[legal_source] def sourceLaw42 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 42, "1-2"⟩
-  quotation := "机动车上道路行驶，不得超过限速标志标明的最高时速。在没有限速标志的路段，应当保持安全车速。夜间行驶或者在容易发生危险的路段行驶，以及遇有沙尘、冰雹、雨、雪、雾、结冰等气象条件时，应当降低行驶速度。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 42, "0"⟩
+  quotation := "机动车上道路行驶，不得超过限速标志标明的最高时速。在没有限速标志的路段，应当保持安全车速。\n夜间行驶或者在容易发生危险的路段行驶，以及遇有沙尘、冰雹、雨、雪、雾、结冰等气象条件时，应当降低行驶速度。"
 
 @[legal_source] def sourceReg45 : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",

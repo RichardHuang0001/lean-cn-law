@@ -138,6 +138,11 @@ state, not an uninstalled signal. -/
   | .redExtinguished => .yes
   | .unknown => .unknown
 
+theorem signal_change_duties_iff (c : Change) (needed restrictive timely notice publicity : Fact) :
+    changeDuties c needed restrictive = (timely, notice, publicity) ↔
+      timely = needed ∧ notice = restrictive ∧ publicity = restrictive := by
+  simp [changeDuties, eq_comm]
+
 theorem restrictive_change_notice (c : Change) (needed : Fact) :
     (changeDuties c needed .yes).2 = (.yes, .yes) := by rfl
 
@@ -244,8 +249,8 @@ open Generated
     (TextPosition.ofPath? corpusDigest? RoadTrafficSafetyLawImpl.sec_43 [1]).isSome = true := by decide
 
 @[legal_source] def sourceLaw25 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 25, "1-4"⟩
-  quotation := "全国实行统一的道路交通信号。交通信号包括交通信号灯、交通标志、交通标线和交通警察的指挥。交通信号灯、交通标志、交通标线的设置应当符合道路交通安全、畅通的要求和国家标准，并保持清晰、醒目、准确、完好。根据通行需要，应当及时增设、调换、更新道路交通信号。增设、调换、更新限制性的道路交通信号，应当提前向社会公告，广泛进行宣传。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 25, "0"⟩
+  quotation := "全国实行统一的道路交通信号。\n交通信号包括交通信号灯、交通标志、交通标线和交通警察的指挥。\n交通信号灯、交通标志、交通标线的设置应当符合道路交通安全、畅通的要求和国家标准，并保持清晰、醒目、准确、完好。\n根据通行需要，应当及时增设、调换、更新道路交通信号。增设、调换、更新限制性的道路交通信号，应当提前向社会公告，广泛进行宣传。"
 
 @[legal_source] def sourceLaw26 : LawSource.SourceText where
   provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 26, "1"⟩

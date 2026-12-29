@@ -191,12 +191,12 @@ theorem warning_controls (u : User) :
   exact ⟨rfl,rfl,rfl,rfl⟩
 
 @[legal_source] def sourceLaw25 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 25, "1-4"⟩
-  quotation := "全国实行统一的道路交通信号。交通信号包括交通信号灯、交通标志、交通标线和交通警察的指挥。交通信号灯、交通标志、交通标线的设置应当符合道路交通安全、畅通的要求和国家标准，并保持清晰、醒目、准确、完好。根据通行需要，应当及时增设、调换、更新道路交通信号。增设、调换、更新限制性的道路交通信号，应当提前向社会公告，广泛进行宣传。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 25, "0"⟩
+  quotation := "全国实行统一的道路交通信号。\n交通信号包括交通信号灯、交通标志、交通标线和交通警察的指挥。\n交通信号灯、交通标志、交通标线的设置应当符合道路交通安全、畅通的要求和国家标准，并保持清晰、醒目、准确、完好。\n根据通行需要，应当及时增设、调换、更新道路交通信号。增设、调换、更新限制性的道路交通信号，应当提前向社会公告，广泛进行宣传。"
 
 @[legal_source] def sourceLaw28 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 28, "1-2"⟩
-  quotation := "任何单位和个人不得擅自设置、移动、占用、损毁交通信号灯、交通标志、交通标线。道路两侧及隔离带上种植的树木或者其他植物，设置的广告牌、管线等，应当与交通设施保持必要的距离，不得遮挡路灯、交通信号灯、交通标志，不得妨碍安全视距，不得影响通行。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 28, "0"⟩
+  quotation := "任何单位和个人不得擅自设置、移动、占用、损毁交通信号灯、交通标志、交通标线。\n道路两侧及隔离带上种植的树木或者其他植物，设置的广告牌、管线等，应当与交通设施保持必要的距离，不得遮挡路灯、交通信号灯、交通标志，不得妨碍安全视距，不得影响通行。"
 
 @[legal_source] def sourceLaw38 : LawSource.SourceText where
   provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 38, "1"⟩

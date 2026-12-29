@@ -119,6 +119,17 @@ not from an unrelated facility on the same road. -/
 @[legal_model] def combinedStopBan (direct landmark facility impedesVehicles impedesPedestrians : Fact) : Fact :=
   (direct.either (landmark.either facility)).either (impedesVehicles.either impedesPedestrians)
 
+theorem combined_stop_ban_iff (direct landmark facility vehicles pedestrians : Fact) :
+    (combinedStopBan direct landmark facility vehicles pedestrians = .yes ↔
+      direct = .yes ∨ landmark = .yes ∨ facility = .yes ∨ vehicles = .yes ∨ pedestrians = .yes) ∧
+    (combinedStopBan direct landmark facility vehicles pedestrians = .no ↔
+      direct = .no ∧ landmark = .no ∧ facility = .no ∧ vehicles = .no ∧ pedestrians = .no) := by
+  have yes (a b : Fact) : a.either b = .yes ↔ a = .yes ∨ b = .yes := by
+    cases a <;> cases b <;> decide
+  have no (a b : Fact) : a.either b = .no ↔ a = .no ∧ b = .no := by
+    cases a <;> cases b <;> decide
+  simp [combinedStopBan, yes, no, or_assoc, and_assoc]
+
 theorem narrow_ban_iff (width distance : Nat) :
     landmarkBan (.narrowRoad (some width)) (some distance) = .yes ↔
       width < 4000 ∧ distance ≤ 50000 := by
@@ -266,8 +277,8 @@ open Generated
   quotation := "机动车通过铁路道口时，应当按照交通信号或者管理人员的指挥通行；没有交通信号或者管理人员的，应当减速或者停车，在确认安全后通过。"
 
 @[legal_source] def sourceLaw56 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 56, "1-2"⟩
-  quotation := "机动车应当在规定地点停放。禁止在人行道上停放机动车；但是，依照本法第三十三条规定施划的停车泊位除外。在道路上临时停车的，不得妨碍其他车辆和行人通行。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 56, "0"⟩
+  quotation := "机动车应当在规定地点停放。禁止在人行道上停放机动车；但是，依照本法第三十三条规定施划的停车泊位除外。\n在道路上临时停车的，不得妨碍其他车辆和行人通行。"
 
 @[legal_source] def sourceReg62 : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",
@@ -292,14 +303,16 @@ open Generated
 @[legal_model] def law4656ModelBinding :
     LegalModel ((Fact → Fact → Fact) × (Fact → Fact → Fact → Fact → Fact → Fact → Fact) ×
       (Fact → Fact → Agency → ParkingSite → Fact) ×
-      (Fact → Fact → Fact → Agency → ParkingSite → Fact)) :=
+      (Fact → Fact → Fact → Agency → ParkingSite → Fact) ×
+      (Fact → Fact → Fact → Fact → Fact → Fact)) :=
   ⟨{ source := sourceLaw56
-     supporting := [⟨sourceLaw46, .relatedProvision, "机动车通过铁路道口信号/人员指挥及无控兜底"⟩]
+     supporting := [⟨sourceReg63, .relatedProvision, "道路临时停车的独立地点限制"⟩,
+       ⟨sourceLaw46, .relatedProvision, "机动车通过铁路道口信号/人员指挥及无控兜底"⟩]
      methods := [.literal]
      conclusion := "道交法第46、56条规定机动车通过铁路道口及规定地点停放、人行道禁停（第33条泊位除外）与临停不妨碍通行规则。"
      scopeNote := "施划权限不等于泊位已实际施划；红灯熄灭仍属存在交通信号。"
-     externalFacts := ["铁路信号与管理人员、停放地点、人行道与泊位施划事实。"] },
-   (railFallback, railCompliance, sidewalkBan, parkingBreach)⟩
+     externalFacts := ["铁路信号与管理人员、停放地点、人行道与泊位施划事实、临停地点限制及对车辆和行人的妨碍。"] },
+   (railFallback, railCompliance, sidewalkBan, parkingBreach, combinedStopBan)⟩
 
 @[legal_model] def reg626465ModelBinding :
     LegalModel ((Fact → Fact → Fact → Fact) × (Fact → Fact → Fact → Fact → Fact → Fact) ×

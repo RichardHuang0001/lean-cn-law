@@ -229,16 +229,16 @@ open Generated
   decide +kernel
 
 @[legal_source] def sourceLaw53 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 53, "1-2"⟩
-  quotation := "警车、消防车、救护车、工程救险车执行紧急任务时，可以使用警报器、标志灯具；在确保安全的前提下，不受行驶路线、行驶方向、行驶速度和信号灯的限制，其他车辆和行人应当让行。警车、消防车、救护车、工程救险车非执行紧急任务时，不得使用警报器、标志灯具，不享有前款规定的道路优先通行权。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 53, "0"⟩
+  quotation := "警车、消防车、救护车、工程救险车执行紧急任务时，可以使用警报器、标志灯具；在确保安全的前提下，不受行驶路线、行驶方向、行驶速度和信号灯的限制，其他车辆和行人应当让行。\n警车、消防车、救护车、工程救险车非执行紧急任务时，不得使用警报器、标志灯具，不享有前款规定的道路优先通行权。"
 
 @[legal_source] def sourceLaw54 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 54, "1-2"⟩
-  quotation := "道路养护车辆、工程作业车进行作业时，在不影响过往车辆通行的前提下，其行驶路线和方向不受交通标志、标线限制，过往车辆和人员应当注意避让。洒水车、清扫车等机动车应当按照安全作业标准作业；在不影响其他车辆通行的情况下，可以不受车辆分道行驶的限制，但是不得逆向行驶。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 54, "0"⟩
+  quotation := "道路养护车辆、工程作业车进行作业时，在不影响过往车辆通行的前提下，其行驶路线和方向不受交通标志、标线限制，过往车辆和人员应当注意避让。\n洒水车、清扫车等机动车应当按照安全作业标准作业；在不影响其他车辆通行的情况下，可以不受车辆分道行驶的限制，但是不得逆向行驶。"
 
 @[legal_source] def sourceLaw55 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 55, "1-2"⟩
-  quotation := "高速公路、大中城市中心城区内的道路，禁止拖拉机通行。其他禁止拖拉机通行的道路，由省、自治区、直辖市人民政府根据当地实际情况规定。在允许拖拉机通行的道路上，拖拉机可以从事货运，但是不得用于载人。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 55, "0"⟩
+  quotation := "高速公路、大中城市中心城区内的道路，禁止拖拉机通行。其他禁止拖拉机通行的道路，由省、自治区、直辖市人民政府根据当地实际情况规定。\n在允许拖拉机通行的道路上，拖拉机可以从事货运，但是不得用于载人。"
 
 @[legal_source] def sourceReg66 : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",

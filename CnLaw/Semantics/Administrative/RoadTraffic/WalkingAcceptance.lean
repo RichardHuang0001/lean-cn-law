@@ -146,6 +146,13 @@ theorem conduct_cases (role event : Fact) (c : Context) (a : Conduct) :
       | .rideOtherThanFacingForward => c.twoWheeledMotorcycle = .yes := by
   cases a <;> simp [conductBreach, bothY, prohibited]
 
+theorem passenger_conduct_iff (role goods throwing interference : Fact) (c : Context) :
+    (conductBreach role goods c .carryDangerousGoods = .yes ↔ role = .yes ∧ goods = .yes) ∧
+    (conductBreach role throwing c .throwOutside = .yes ↔ role = .yes ∧ throwing = .yes) ∧
+    (conductBreach role interference c .affectSafeDriving = .yes ↔
+      role = .yes ∧ interference = .yes) := by
+  simp [conduct_cases]
+
 theorem conduct_controls :
     let c : Context := ⟨.no,.no,.no,.unknown⟩
     conductBreach .yes .yes c .forciblyStopVehicle = .yes ∧
@@ -175,8 +182,8 @@ theorem formation_controls :
   quotation := "行人通过路口或者横过道路，应当走人行横道或者过街设施；通过有交通信号灯的人行横道，应当按照交通信号灯指示通行；通过没有交通信号灯、人行横道的路口，或者在没有过街设施的路段横过道路，应当在确认安全后通过。"
 
 @[legal_source] def sourceLaw64 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 64, "1-2"⟩
-  quotation := "学龄前儿童以及不能辨认或者不能控制自己行为的精神疾病患者、智力障碍者在道路上通行，应当由其监护人、监护人委托的人或者对其负有管理、保护职责的人带领。盲人在道路上通行，应当使用盲杖或者采取其他导盲手段，车辆应当避让盲人。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 64, "0"⟩
+  quotation := "学龄前儿童以及不能辨认或者不能控制自己行为的精神疾病患者、智力障碍者在道路上通行，应当由其监护人、监护人委托的人或者对其负有管理、保护职责的人带领。\n盲人在道路上通行，应当使用盲杖或者采取其他导盲手段，车辆应当避让盲人。"
 
 @[legal_source] def sourceLaw65 : LawSource.SourceText where
   provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 65, "1"⟩

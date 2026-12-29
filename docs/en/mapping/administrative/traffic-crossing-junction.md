@@ -12,4 +12,4 @@ The national statute registry adds Law Articles 38, 44, and 47 (Article 57 was r
 | --- | --- | --- | --- |
 | 38 | Direction when an officer controls traffic | `CnLaw.Semantics.RoadTrafficJunction` | `officer_selects_direction` |
 | 44 | Stopping and checking at an uncontrolled junction | `CnLaw.Semantics.RoadTrafficJunction` | `article44_uncontrolled_also_requires_stop_look` |
-| 47 | Concurrent crosswalk and junction duties | `CnLaw.Semantics.RoadTrafficJunctionPairs` | `controlled_crosswalk_preserves_independent_duties` |
+| 47 | Slowing at crosswalks and stopping to yield when pedestrians are crossing, absent officer direction | `CnLaw.Semantics.RoadTrafficJunctionPairs` | `crosswalk_duties_iff` |

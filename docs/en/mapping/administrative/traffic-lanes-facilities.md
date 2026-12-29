@@ -31,7 +31,7 @@ The [paragraph and item index](../../../../CnLaw/Semantics/Administrative/RoadTr
 
 | Article | Question | Namespace | Theorem |
 | --- | --- | --- | --- |
-| 25 | Notice of restrictive changes to signals | `CnLaw.Semantics.RoadTrafficIndications` | `restrictive_change_notice` |
+| 25 | Timely signal changes, advance notice and broad publicity for restrictive changes | `CnLaw.Semantics.RoadTrafficIndications` | `signal_change_duties_iff` |
 | 27 | Advance warning at unstaffed rail crossings | `CnLaw.Semantics.RoadTrafficIndications` | `unattended_requires_advance` |
 | 30 | When traffic authorities must respond to damage | `CnLaw.Semantics.RoadTrafficFacilities` | `police_response_iff` |
 | 32 | Additional consent for road works | `CnLaw.Semantics.RoadTrafficWorks` | `additional_consent` |
@@ -49,4 +49,4 @@ The [paragraph and item index](../../../../CnLaw/Semantics/Administrative/RoadTr
 | 63 | Prohibited pedestrian conduct | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `conduct_cases` |
 | 64 | When an escort is required | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `escort_cases` |
 | 65 | Rail crossing signals, staff and safety checks | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `rail_cases` |
-| 66 | Passenger conduct and interference with safe driving | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `conduct_controls` |
+| 66 | Passenger bans on carrying dangerous goods, throwing items outside and affecting safe driving | `CnLaw.Semantics.RoadTrafficWalkingAcceptance` | `passenger_conduct_iff` |

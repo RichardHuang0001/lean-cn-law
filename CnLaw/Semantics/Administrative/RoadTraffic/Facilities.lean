@@ -312,24 +312,24 @@ open Generated
   decide +kernel
 
 @[legal_source] def sourceLaw28 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 28, "1-2"⟩
-  quotation := "任何单位和个人不得擅自设置、移动、占用、损毁交通信号灯、交通标志、交通标线。道路两侧及隔离带上种植的树木或者其他植物，设置的广告牌、管线等，应当与交通设施保持必要的距离，不得遮挡路灯、交通信号灯、交通标志，不得妨碍安全视距，不得影响通行。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 28, "0"⟩
+  quotation := "任何单位和个人不得擅自设置、移动、占用、损毁交通信号灯、交通标志、交通标线。\n道路两侧及隔离带上种植的树木或者其他植物，设置的广告牌、管线等，应当与交通设施保持必要的距离，不得遮挡路灯、交通信号灯、交通标志，不得妨碍安全视距，不得影响通行。"
 
 @[legal_source] def sourceLaw29 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 29, "1-2"⟩
-  quotation := "道路、停车场和道路配套设施的规划、设计、建设，应当符合道路交通安全、畅通的要求，并根据交通需求及时调整。公安机关交通管理部门发现已经投入使用的道路存在交通事故频发路段，或者停车场、道路配套设施存在交通安全严重隐患的，应当及时向当地人民政府报告，并提出防范交通事故、消除隐患的建议，当地人民政府应当及时作出处理决定。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 29, "0"⟩
+  quotation := "道路、停车场和道路配套设施的规划、设计、建设，应当符合道路交通安全、畅通的要求，并根据交通需求及时调整。\n公安机关交通管理部门发现已经投入使用的道路存在交通事故频发路段，或者停车场、道路配套设施存在交通安全严重隐患的，应当及时向当地人民政府报告，并提出防范交通事故、消除隐患的建议，当地人民政府应当及时作出处理决定。"
 
 @[legal_source] def sourceLaw30 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 30, "1-2"⟩
-  quotation := "道路出现坍塌、坑漕、水毁、隆起等损毁或者交通信号灯、交通标志、交通标线等交通设施损毁、灭失的，道路、交通设施的养护部门或者管理部门应当设置警示标志并及时修复。公安机关交通管理部门发现前款情形，危及交通安全，尚未设置警示标志的，应当及时采取安全措施，疏导交通，并通知道路、交通设施的养护部门或者管理部门。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 30, "0"⟩
+  quotation := "道路出现坍塌、坑漕、水毁、隆起等损毁或者交通信号灯、交通标志、交通标线等交通设施损毁、灭失的，道路、交通设施的养护部门或者管理部门应当设置警示标志并及时修复。\n公安机关交通管理部门发现前款情形，危及交通安全，尚未设置警示标志的，应当及时采取安全措施，疏导交通，并通知道路、交通设施的养护部门或者管理部门。"
 
 @[legal_source] def sourceLaw33 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 33, "1-2"⟩
-  quotation := "新建、改建、扩建的公共建筑、商业街区、居住区、大（中）型建筑等，应当配建、增建停车场；停车泊位不足的，应当及时改建或者扩建；投入使用的停车场不得擅自停止使用或者改作他用。在城市道路范围内，在不影响行人、车辆通行的情况下，政府有关部门可以施划停车泊位。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 33, "0"⟩
+  quotation := "新建、改建、扩建的公共建筑、商业街区、居住区、大（中）型建筑等，应当配建、增建停车场；停车泊位不足的，应当及时改建或者扩建；投入使用的停车场不得擅自停止使用或者改作他用。\n在城市道路范围内，在不影响行人、车辆通行的情况下，政府有关部门可以施划停车泊位。"
 
 @[legal_source] def sourceLaw34 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 34, "1-2"⟩
-  quotation := "学校、幼儿园、医院、养老院门前的道路没有行人过街设施的，应当施划人行横道线，设置提示标志。城市主要道路的人行道，应当按照规划设置盲道。盲道的设置应当符合国家标准。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 34, "0"⟩
+  quotation := "学校、幼儿园、医院、养老院门前的道路没有行人过街设施的，应当施划人行横道线，设置提示标志。\n城市主要道路的人行道，应当按照规划设置盲道。盲道的设置应当符合国家标准。"
 
 @[legal_source] def sourceReg33 : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",

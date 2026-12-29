@@ -12,4 +12,4 @@
 | --- | --- | --- | --- |
 | 38 | 交警正在指挥时的通行依据 | `CnLaw.Semantics.RoadTrafficJunction` | `officer_selects_direction` |
 | 44 | 无信号、标线和指挥时的停车瞭望 | `CnLaw.Semantics.RoadTrafficJunction` | `article44_uncontrolled_also_requires_stop_look` |
-| 47 | 人行横道与路口控制义务并存的例子 | `CnLaw.Semantics.RoadTrafficJunctionPairs` | `controlled_crosswalk_preserves_independent_duties` |
+| 47 | 无现场交警指挥时，人行横道减速与遇行人正在通过时停车让行 | `CnLaw.Semantics.RoadTrafficJunctionPairs` | `crosswalk_duties_iff` |

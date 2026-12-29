@@ -219,8 +219,8 @@ theorem responders (p : Fact) (d : EvacuationDestination) (t : TowingVehicle) :
   · cases t <;> decide
 
 @[legal_source] def sourceLaw68 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 68, "1-2"⟩
-  quotation := "机动车在高速公路上发生故障时，应当依照本法第五十二条的有关规定办理；但是，警告标志应当设置在故障车来车方向一百五十米以外，车上人员应当迅速转移到右侧路肩上或者应急车道内，并且迅速报警。机动车在高速公路上发生故障或者交通事故，无法正常行驶的，应当由救援车、清障车拖曳、牵引。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 68, "0"⟩
+  quotation := "机动车在高速公路上发生故障时，应当依照本法第五十二条的有关规定办理；但是，警告标志应当设置在故障车来车方向一百五十米以外，车上人员应当迅速转移到右侧路肩上或者应急车道内，并且迅速报警。\n机动车在高速公路上发生故障或者交通事故，无法正常行驶的，应当由救援车、清障车拖曳、牵引。"
 
 @[legal_source] def sourceReg78 : LawSource.SourceText where
   provision := ⟨.registered "road_traffic_safety_law_impl",

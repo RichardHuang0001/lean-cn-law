@@ -215,8 +215,8 @@ example : rowTooWide .no (some 1) = .no ∧ rowTooWide .no (some 2) = .no ∧
   quotation := "行人不得跨越、倚坐道路隔离设施，不得扒车、强行拦车或者实施妨碍道路交通安全的其他行为。"
 
 @[legal_source] def sourceLaw64 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 64, "1-2"⟩
-  quotation := "学龄前儿童以及不能辨认或者不能控制自己行为的精神疾病患者、智力障碍者在道路上通行，应当由其监护人、监护人委托的人或者对其负有管理、保护职责的人带领。盲人在道路上通行，应当使用盲杖或者采取其他导盲手段，车辆应当避让盲人。"
+  provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 64, "0"⟩
+  quotation := "学龄前儿童以及不能辨认或者不能控制自己行为的精神疾病患者、智力障碍者在道路上通行，应当由其监护人、监护人委托的人或者对其负有管理、保护职责的人带领。\n盲人在道路上通行，应当使用盲杖或者采取其他导盲手段，车辆应当避让盲人。"
 
 @[legal_source] def sourceLaw65 : LawSource.SourceText where
   provision := ⟨.registered "cn_04_044", "2021-04-29", ArticleId.ordinary 65, "1"⟩

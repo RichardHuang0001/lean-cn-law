@@ -15,6 +15,6 @@
     "law_id": "cn_04_044",
     "article": "47",
     "module": "CnLaw.Semantics.Administrative.RoadTraffic.JunctionPairs",
-    "theorem": "CnLaw.Semantics.RoadTrafficJunctionPairs.controlled_crosswalk_preserves_independent_duties"
+    "theorem": "CnLaw.Semantics.RoadTrafficJunctionPairs.crosswalk_duties_iff"
   }
 ]

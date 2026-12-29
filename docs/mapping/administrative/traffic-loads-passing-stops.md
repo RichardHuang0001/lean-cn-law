@@ -32,9 +32,9 @@
 | 46 | 铁路道口无信号且无人管理的条件 | `CnLaw.Semantics.RoadTrafficStops` | `rail_fallback_iff` |
 | 48 | 公路法转引与安全影响的区分 | `CnLaw.Semantics.RoadTrafficLoads` | `highway_referral_independent` |
 | 49 | 满载客车免票儿童计数差异 | `CnLaw.Semantics.RoadTrafficLoads` | `full_coach_difference_iff` |
-| 50 | 城市快速路货车附载作业人员的规则重叠 | `CnLaw.Semantics.RoadTrafficLoads` | `urban_expressway_overlap` |
-| 52 | 高速故障警告标志的距离规则 | `CnLaw.Semantics.RoadTrafficWarnings` | `expressway_distance_priority` |
+| 50 | 货运机动车载客禁令与确需附载作业人员时的保护义务 | `CnLaw.Semantics.RoadTrafficLoads` | `freight_passenger_and_worker_iff` |
+| 52 | 故障需停车排除时的双闪、移车、警示与报警条件 | `CnLaw.Semantics.RoadTrafficWarnings` | `breakdown_duty_iff` |
 | 53 | 紧急任务车辆的豁免条件 | `CnLaw.Semantics.RoadTrafficSpecial` | `emergency_exemption_iff` |
 | 54 | 作业车辆的分道例外与逆行限制 | `CnLaw.Semantics.RoadTrafficSpecial` | `lane_exception_preserves_direction` |
 | 55 | 拖拉机的高速公路禁入规则 | `CnLaw.Semantics.RoadTrafficSpecial` | `tractor_expressway_consistency` |
-| 56 | 设施附近停车例外与其他禁停条件 | `CnLaw.Semantics.RoadTrafficStops` | `facility_exception_preserves_landmark` |
+| 56 | 临停妨碍车辆或行人通行与独立地点禁停条件 | `CnLaw.Semantics.RoadTrafficStops` | `combined_stop_ban_iff` |
